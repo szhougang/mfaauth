@@ -20,8 +20,8 @@ import com.gramess.mfaauth.widget.Toast;
 /**
  * 【编辑令牌页】长按列表项进入，可修改名称与颁发者。
  * <p>
- * 通过 Intent extra 传入令牌 id，观察 getTokenById LiveData 回填表单；
- * 保存后直接 update（Room），主列表 LiveData 自动刷新，无需手动通知。
+ * 通过 Intent extra 传入令牌 id，异步加载后回填表单；
+ * 保存后直接 update（Room），主页面 onResume 时会重新加载列表。
  */
 public class EditTokenActivity extends AppCompatActivity
 {
@@ -30,7 +30,7 @@ public class EditTokenActivity extends AppCompatActivity
     private ActivityEditTokenBinding binding;
     private MfaTokenViewModel viewModel;
 
-    /** 当前编辑的令牌；onCreate 后由 LiveData 回调填充（null 表示尚未回填） */
+    /** 当前编辑的令牌；onCreate 后由异步回调填充（null 表示尚未回填） */
     private MfaToken token;
 
     @Override
@@ -52,8 +52,12 @@ public class EditTokenActivity extends AppCompatActivity
             return;
         }
 
-        // 观察 LiveData：仅首次回调回填表单，后续变化不再覆盖用户正在编辑的内容
-        viewModel.getTokenById(id).observe(this, t -> {
+        // 异步加载：仅首次回调回填表单（token != null 说明已回填，忽略后续回调）
+        viewModel.getTokenById(id, t -> {
+            if(isFinishing() || isDestroyed())
+            {
+                return;
+            }
             if(t == null)
             {
                 finish();

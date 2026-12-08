@@ -1,6 +1,5 @@
 package com.gramess.mfaauth.mapper;
 
-import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
@@ -23,11 +22,17 @@ public interface MfaTokenMapper
     @Delete
     void delete(MfaToken token);
 
+    /**
+     * 同步查询全部令牌——必须在后台线程调用（Room 禁止主线程访问数据库）
+     */
     @Query("SELECT * FROM mfa_tokens ORDER BY created_at DESC")
-    LiveData<List<MfaToken>> getAllTokens();
+    List<MfaToken> getAllTokens();
 
+    /**
+     * 同步按 id 查询——必须在后台线程调用（Room 禁止主线程访问数据库）
+     */
     @Query("SELECT * FROM mfa_tokens WHERE id = :id")
-    LiveData<MfaToken> getTokenById(int id);
+    MfaToken getTokenById(int id);
 
     @Query("DELETE FROM mfa_tokens")
     void deleteAll();

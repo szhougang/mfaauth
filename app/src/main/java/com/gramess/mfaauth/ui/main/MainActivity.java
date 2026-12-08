@@ -32,6 +32,8 @@ import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.util.AvatarColors;
 import com.gramess.mfaauth.util.SoundPlayer;
 import com.gramess.mfaauth.util.TotpUtil;
+
+import java.util.List;
 import com.gramess.mfaauth.widget.Toast;
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
@@ -92,20 +94,32 @@ public class MainActivity extends AppCompatActivity
     private void setupViewModel()
     {
         viewModel = new ViewModelProvider(this).get(MfaTokenViewModel.class);
-        viewModel.getAllTokens().observe(this, tokens -> {
-            adapter.setTokens(tokens);
+        refreshTokens();
+    }
 
-            if(tokens.isEmpty())
-            {
-                binding.tvEmpty.setVisibility(View.VISIBLE);
-                binding.recyclerView.setVisibility(View.GONE);
-            }
-            else
-            {
-                binding.tvEmpty.setVisibility(View.GONE);
-                binding.recyclerView.setVisibility(View.VISIBLE);
-            }
-        });
+    /**
+     * 从数据库重新加载令牌列表并刷新界面
+     */
+    private void refreshTokens()
+    {
+        viewModel.loadTokens(this::applyTokens);
+    }
+
+    private void applyTokens()
+    {
+        List<MfaToken> tokens = viewModel.getAllTokens();
+        adapter.setTokens(tokens);
+
+        if(tokens.isEmpty())
+        {
+            binding.tvEmpty.setVisibility(View.VISIBLE);
+            binding.recyclerView.setVisibility(View.GONE);
+        }
+        else
+        {
+            binding.tvEmpty.setVisibility(View.GONE);
+            binding.recyclerView.setVisibility(View.VISIBLE);
+        }
     }
 
     private void setupScanLauncher()
@@ -175,7 +189,7 @@ public class MainActivity extends AppCompatActivity
             // Create and save token（随机分配头像颜色）
             MfaToken token = new MfaToken(name, account, secret, issuer);
             token.setAvatarColor(AvatarColors.random());
-            viewModel.insert(token);
+            viewModel.insert(token, this::refreshTokens);
 
             Toast.show(R.string.token_added);
         }
@@ -277,7 +291,7 @@ public class MainActivity extends AppCompatActivity
                 })
                 .setPositiveButton(R.string.action_confirm,       // 确定按钮
                         (d, w) -> {                  // 点确定→删除
-                            viewModel.delete(record);
+                            viewModel.delete(record, this::refreshTokens);
                             SoundPlayer.play(R.raw.delete);
                         })
                 .setOnDismissListener(d -> adapter.startUpdating()) // 弹窗关闭后恢复刷新
@@ -324,6 +338,8 @@ public class MainActivity extends AppCompatActivity
     {
         super.onResume();
         adapter.startUpdating();
+        // 编辑页可能改过数据（无 LiveData 自动刷新），回来时重新加载
+        refreshTokens();
     }
 
     @Override
