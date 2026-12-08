@@ -1,0 +1,5 @@
+<!-- 默认：浅灰底 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#EEEEEE" />
+</shape>

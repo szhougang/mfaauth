@@ -43,6 +43,11 @@ public class MfaTokenViewModel extends AndroidViewModel
         repository.delete(token);
     }
 
+    public LiveData<MfaToken> getTokenById(int id)
+    {
+        return repository.getTokenById(id);
+    }
+
     public void deleteAll()
     {
         repository.deleteAll();

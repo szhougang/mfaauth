@@ -17,7 +17,7 @@
             app:subtitleTextColor="@color/white"
             app:navigationIconTint="@color/white"
             app:contentInsetStartWithNavigation="0dp"
-            app:title="令牌"
+            app:title="@string/tokens"
             app:titleCentered="true"
             app:subtitleCentered="true"
             app:layout_constraintTop_toTopOf="parent" />

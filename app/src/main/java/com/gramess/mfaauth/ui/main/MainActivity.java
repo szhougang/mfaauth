@@ -1,6 +1,7 @@
 package com.gramess.mfaauth.ui.main;
 
 import android.Manifest;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -25,6 +26,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.gramess.mfaauth.R;
 import com.gramess.mfaauth.databinding.ActivityMainBinding;
+import com.gramess.mfaauth.ui.edit.EditTokenActivity;
 import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.util.AvatarColors;
@@ -77,6 +79,11 @@ public class MainActivity extends AppCompatActivity
     private void setupRecyclerView()
     {
         adapter = new MfaTokenAdapter(code -> AppContext.copyToClipboard("mfa", code));
+        adapter.setOnLongClickListener(token -> {
+            Intent intent = new Intent(this, EditTokenActivity.class);
+            intent.putExtra(EditTokenActivity.EXTRA_TOKEN_ID, token.getId());
+            startActivity(intent);
+        });
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(this));
         binding.recyclerView.setAdapter(adapter);
     }

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  【编辑令牌页】名称 + 颁发者，保存按钮。
+  输入框样式与修改密码页一致（bg_login_input 聚焦下划线）。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/white">
+
+    <!-- 标题栏 -->
+    <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/toolbar_height"
+            android:background="@color/primary"
+            app:theme="@style/Theme.MFAAuth.ActionBarTheme"
+            app:titleTextAppearance="@style/Theme.MFAAuth.ToolbarTitleText"
+            app:titleTextColor="@color/white"
+            app:navigationIconTint="@color/white"
+            app:navigationIcon="@drawable/ic_arrow_left"
+            app:title="@string/title_edit_token"
+            app:titleCentered="true" />
+
+    <!-- 名称 -->
+    <EditText
+            android:id="@+id/et_name"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/input_height"
+            android:layout_marginHorizontal="@dimen/input_margin_horizontal"
+            android:layout_marginTop="@dimen/input_margin_top_first"
+            android:background="@drawable/bg_login_input"
+            android:hint="@string/hint_edit_name"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/input_padding"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="@dimen/input_text_size" />
+
+    <!-- 颁发者 -->
+    <EditText
+            android:id="@+id/et_issuer"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/input_height"
+            android:layout_marginHorizontal="@dimen/input_margin_horizontal"
+            android:layout_marginTop="@dimen/input_margin_top"
+            android:background="@drawable/bg_login_input"
+            android:hint="@string/hint_edit_issuer"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/input_padding"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="@dimen/input_text_size" />
+
+    <!-- 保存按钮 -->
+    <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginHorizontal="@dimen/input_margin_horizontal"
+            android:layout_marginTop="@dimen/button_margin_top"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:backgroundTint="@color/primary"
+            android:textAllCaps="false"
+            android:text="@string/action_save"
+            android:textColor="@color/white"
+            android:textSize="@dimen/button_text_size"
+            app:cornerRadius="@dimen/button_radius" />
+
+</LinearLayout>

@@ -1,0 +1,9 @@
+<!-- 圆形有边界水波纹：mask 用 oval 裁剪，涟漪不会越出 View 边界 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item android:id="@android:id/mask">
+        <shape android:shape="oval">
+            <solid android:color="@android:color/white" />
+        </shape>
+    </item>
+</ripple>

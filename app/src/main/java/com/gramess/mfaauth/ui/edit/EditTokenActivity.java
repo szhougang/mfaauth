@@ -1,0 +1,114 @@
+package com.gramess.mfaauth.ui.edit;
+
+import android.os.Bundle;
+import android.text.Editable;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
+
+import com.gramess.mfaauth.R;
+import com.gramess.mfaauth.databinding.ActivityEditTokenBinding;
+import com.gramess.mfaauth.entity.MfaToken;
+import com.gramess.mfaauth.ui.main.MfaTokenViewModel;
+import com.gramess.mfaauth.util.AppContext;
+import com.gramess.mfaauth.widget.Toast;
+
+/**
+ * 【编辑令牌页】长按列表项进入，可修改名称与颁发者。
+ * <p>
+ * 通过 Intent extra 传入令牌 id，观察 getTokenById LiveData 回填表单；
+ * 保存后直接 update（Room），主列表 LiveData 自动刷新，无需手动通知。
+ */
+public class EditTokenActivity extends AppCompatActivity
+{
+    public final static String EXTRA_TOKEN_ID = "extra_token_id";
+
+    private ActivityEditTokenBinding binding;
+    private MfaTokenViewModel viewModel;
+
+    /** 当前编辑的令牌；onCreate 后由 LiveData 回调填充（null 表示尚未回填） */
+    private MfaToken token;
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState)
+    {
+        super.onCreate(savedInstanceState);
+
+        binding = ActivityEditTokenBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        viewModel = new ViewModelProvider(this).get(MfaTokenViewModel.class);
+
+        binding.toolbar.setNavigationOnClickListener(v -> finish());
+
+        int id = getIntent().getIntExtra(EXTRA_TOKEN_ID, -1);
+        if(id <= 0)
+        {
+            finish();
+            return;
+        }
+
+        // 观察 LiveData：仅首次回调回填表单，后续变化不再覆盖用户正在编辑的内容
+        viewModel.getTokenById(id).observe(this, t -> {
+            if(t == null)
+            {
+                finish();
+                return;
+            }
+            if(token == null)
+            {
+                token = t;
+                binding.etName.setText(t.getName());
+                binding.etIssuer.setText(t.getIssuer() == null ? "" : t.getIssuer());
+            }
+        });
+
+        binding.btnSave.setOnClickListener(v -> doSave());
+    }
+
+    private void doSave()
+    {
+        if(token == null)
+        {
+            return;
+        }
+
+        String name = getText(binding.etName);
+        String issuer = getText(binding.etIssuer);
+
+        if(name.isEmpty())
+        {
+            binding.etName.requestFocus();
+            Toast.show(R.string.msg_name_empty);
+            return;
+        }
+
+        token.setName(name);
+        token.setIssuer(issuer.isEmpty() ? null : issuer);
+        viewModel.update(token);
+
+        hideKeyboard();
+        Toast.show(R.string.msg_edit_success);
+        AppContext.postDelayed(this::finish, 800);
+    }
+
+    private void hideKeyboard()
+    {
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        View focus = getCurrentFocus();
+        if(imm != null && focus != null)
+        {
+            imm.hideSoftInputFromWindow(focus.getWindowToken(), 0);
+        }
+    }
+
+    private String getText(EditText et)
+    {
+        Editable e = et.getText();
+        return e == null ? "" : e.toString().trim();
+    }
+}

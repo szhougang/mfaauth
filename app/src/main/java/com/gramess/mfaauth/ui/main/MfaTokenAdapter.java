@@ -38,6 +38,9 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
 
     private final OnClickListener<String> clickListener;
 
+    /** 长按列表项：进入编辑页（用 id 跳转） */
+    private OnClickListener<MfaToken> longClickListener;
+
     private List<MfaToken> tokens = new ArrayList<>();
     private boolean ticking = false;
 
@@ -45,6 +48,14 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
     {
         super(DIFF);
         this.clickListener = clickListener;
+    }
+
+    /**
+     * 设置长按回调（长按进入编辑页）
+     */
+    public void setOnLongClickListener(OnClickListener<MfaToken> listener)
+    {
+        this.longClickListener = listener;
     }
 
     private final Runnable tick = new Runnable() {
@@ -215,6 +226,16 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
             binding.tvCode.setText(splitCode(code));
 
             binding.getRoot().setOnClickListener(v -> clickListener.click(code));
+
+            // 长按进入编辑页
+            binding.getRoot().setOnLongClickListener(v -> {
+                if(longClickListener != null)
+                {
+                    longClickListener.click(token);
+                    return true;
+                }
+                return false;
+            });
 
             bindCountdown();
         }
