@@ -68,6 +68,7 @@ public class EditTokenActivity extends AppCompatActivity
                 token = t;
                 binding.etName.setText(t.getName());
                 binding.etAccount.setText(t.getAccount() == null ? "" : t.getAccount());
+                binding.etIssuer.setText(t.getIssuer() == null ? "" : t.getIssuer());
             }
         }));
 
@@ -83,6 +84,7 @@ public class EditTokenActivity extends AppCompatActivity
 
         String name = getText(binding.etName);
         String account = getText(binding.etAccount);
+        String issuer = getText(binding.etIssuer);
 
         if(name.isEmpty())
         {
@@ -93,6 +95,7 @@ public class EditTokenActivity extends AppCompatActivity
 
         token.setName(name);
         token.setAccount(account.isEmpty() ? null : account);
+        token.setIssuer(issuer.isEmpty() ? null : issuer);
         viewModel.update(token);
 
         hideKeyboard();

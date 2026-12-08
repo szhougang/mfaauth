@@ -37,6 +37,7 @@
     <string name="title_edit_token">Edit Token</string>
     <string name="label_name">Name</string>
     <string name="label_account">Account</string>
+    <string name="label_issuer">Issuer</string>
     <string name="action_save">Save</string>
     <string name="msg_name_empty">Name cannot be empty</string>
     <string name="msg_edit_success">Saved</string>
