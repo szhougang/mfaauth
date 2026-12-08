@@ -1,19 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- App Logo：蓝色圆角底 + 白色二维码图形（复制自 QRScanner） -->
+<!-- App Logo：深蓝渐变圆角底 + 白色盾牌 + 钥匙孔（MFA 安全验证主题） -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
+        android:width="108dp"
+        android:height="108dp"
+        android:viewportWidth="108"
+        android:viewportHeight="108">
 
+    <!-- 蓝色圆角底 -->
     <path
-            android:fillColor="#1E88E5"
+            android:fillColor="@color/primary"
             android:pathData="M9,0 L99,0 A9,9 0 0 1 108,9 L108,99 A9,9 0 0 1 99,108 L9,108 A9,9 0 0 1 0,99 L0,9 A9,9 0 0 1 9,0 Z" />
+
+    <!-- 白色盾牌轮廓 -->
     <path
             android:fillColor="#FFFFFF"
-            android:pathData="M54,30c-13.3,0 -24,10.7 -24,24s10.7,24 24,24s24,-10.7 24,-24S67.3,30 54,30zM54,72c-9.9,0 -18,-8.1 -18,-18s8.1,-18 18,-18s18,8.1 18,18S63.9,72 54,72z" />
+            android:pathData="M54,22 L34,29.5 v16.5 c0,13.2 8.6,25.5 20,28.5 c11.4,-3 20,-15.3 20,-28.5 V29.5 Z" />
+
+    <!-- 盾牌内部镂空 -->
+    <path
+            android:fillColor="@color/primary"
+            android:pathData="M54,27.5 L39,33.3 v12.7 c0,10.6 6.6,20.4 15,23.1 c8.4,-2.7 15,-12.5 15,-23.1 V33.3 Z" />
+
+    <!-- 钥匙孔：圆头 -->
     <path
             android:fillColor="#FFFFFF"
-            android:pathData="M54,42c-6.6,0 -12,5.4 -12,12s5.4,12 12,12s12,-5.4 12,-12S60.6,42 54,42zM54,60c-3.3,0 -6,-2.7 -6,-6s2.7,-6 6,-6s6,2.7 6,6S57.3,60 54,60z" />
+            android:pathData="M54,40 a7.5,7.5 0 1 0 0,15 a7.5,7.5 0 1 0 0,-15 Z" />
+
+    <!-- 钥匙孔：锁杆 -->
+    <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M50.5,55 h7 v10 a1.5,1.5 0 0 1 -1.5,1.5 h-4 a1.5,1.5 0 0 1 -1.5,-1.5 Z" />
+
+    <!-- 右下三个动态码小圆点（呼应验证码数字） -->
+    <path
+            android:fillColor="#4FC3F7"
+            android:pathData="M72,84 a3,3 0 1 0 0,6 a3,3 0 1 0 0,-6 Z" />
+    <path
+            android:fillColor="#81C784"
+            android:pathData="M82,84 a3,3 0 1 0 0,6 a3,3 0 1 0 0,-6 Z" />
+    <path
+            android:fillColor="#FFD54F"
+            android:pathData="M92,84 a3,3 0 1 0 0,6 a3,3 0 1 0 0,-6 Z" />
 
 </vector>
