@@ -99,10 +99,11 @@ public class MainActivity extends AppCompatActivity
 
     /**
      * 从数据库重新加载令牌列表并刷新界面
+     * （loadTokens 回调在后台线程，UI 更新需切回主线程）
      */
     private void refreshTokens()
     {
-        viewModel.loadTokens(this::applyTokens);
+        viewModel.loadTokens(() -> AppContext.post(this::applyTokens));
     }
 
     private void applyTokens()

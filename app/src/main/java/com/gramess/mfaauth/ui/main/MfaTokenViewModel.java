@@ -7,7 +7,6 @@ import androidx.lifecycle.AndroidViewModel;
 
 import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.database.MfaTokenRepository;
-import com.gramess.mfaauth.util.AppContext;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,22 +38,22 @@ public class MfaTokenViewModel extends AndroidViewModel
     }
 
     /**
-     * 从数据库异步加载令牌列表，完成后在主线程回调。
+     * 从数据库异步加载令牌列表并写入缓存；回调仍在后台线程，由调用方自行切回主线程
      */
     public void loadTokens(Runnable onLoaded)
     {
         executor.execute(() -> {
             tokens = repository.getAllTokens();
-            AppContext.post(onLoaded);
+            onLoaded.run();
         });
     }
 
     /**
-     * 异步按 id 加载令牌，完成后在主线程回调；查不到时回调 null
+     * 异步按 id 查询令牌；回调仍在后台线程，由调用方自行切回主线程。查不到时回调 null
      */
     public void getTokenById(int id, java.util.function.Consumer<MfaToken> onLoaded)
     {
-        executor.execute(() -> AppContext.post(() -> onLoaded.accept(repository.getTokenById(id))));
+        executor.execute(() -> onLoaded.accept(repository.getTokenById(id)));
     }
 
     /**

@@ -53,7 +53,7 @@ public class EditTokenActivity extends AppCompatActivity
         }
 
         // 异步加载：仅首次回调回填表单（token != null 说明已回填，忽略后续回调）
-        viewModel.getTokenById(id, t -> {
+        viewModel.getTokenById(id, t -> AppContext.post(() -> {
             if(isFinishing() || isDestroyed())
             {
                 return;
@@ -69,7 +69,7 @@ public class EditTokenActivity extends AppCompatActivity
                 binding.etName.setText(t.getName());
                 binding.etAccount.setText(t.getAccount() == null ? "" : t.getAccount());
             }
-        });
+        }));
 
         binding.btnSave.setOnClickListener(v -> doSave());
     }

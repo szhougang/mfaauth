@@ -4,7 +4,6 @@ import android.app.Application;
 
 import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.mapper.MfaTokenMapper;
-import com.gramess.mfaauth.util.AppContext;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -44,13 +43,13 @@ public class MfaTokenRepository
     }
 
     /**
-     * 插入并在写库完成后回调（回调在主线程），避免与加载线程竞态
+     * 插入并在写库完成后回调（回调仍在后台线程，由调用方自行切线程）
      */
     public void insert(MfaToken token, Runnable onComplete)
     {
         executorService.execute(() -> {
             mfaTokenMapper.insert(token);
-            AppContext.post(onComplete);
+            onComplete.run();
         });
     }
 
@@ -65,13 +64,13 @@ public class MfaTokenRepository
     }
 
     /**
-     * 删除并在写库完成后回调（回调在主线程）
+     * 删除并在写库完成后回调（回调仍在后台线程，由调用方自行切线程）
      */
     public void delete(MfaToken token, Runnable onComplete)
     {
         executorService.execute(() -> {
             mfaTokenMapper.delete(token);
-            AppContext.post(onComplete);
+            onComplete.run();
         });
     }
 
