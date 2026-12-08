@@ -16,7 +16,6 @@ import androidx.activity.OnBackPressedDispatcher;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
@@ -33,6 +32,7 @@ import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.util.AvatarColors;
 import com.gramess.mfaauth.util.SoundPlayer;
 import com.gramess.mfaauth.util.TotpUtil;
+import com.gramess.mfaauth.widget.Dialog;
 import com.gramess.mfaauth.widget.Toast;
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
@@ -283,21 +283,15 @@ public class MainActivity extends AppCompatActivity
         // 每秒一次的 notifyItemChanged 会重置 ItemTouchHelper 的滑动状态，
         // 导致刚滑开的卡片立刻弹回（"停不住"）。弹窗期间必须停掉。
         adapter.stopUpdating();
-
-        new AlertDialog.Builder(this)      // 对话框构建器（必须用 Activity 上下文）
-                .setMessage(R.string.dialog_confirm_delete_token)  // 正文："确定删除该令牌吗？"
-                .setCancelable(false)  // 禁止点击外部关闭，防止滑动状态卡死
-                .setNegativeButton(R.string.action_cancel, (d, w) -> {
-                    // 关键点：如果用户取消，必须刷新这个 item，让滑开的卡片弹回原位
-                    adapter.notifyItemChanged(position);
-                })
-                .setPositiveButton(R.string.action_confirm,       // 确定按钮
-                        (d, w) -> {                  // 点确定→删除
-                            viewModel.delete(record, this::refreshTokens);
-                            SoundPlayer.play(R.raw.delete);
-                        })
-                .setOnDismissListener(d -> adapter.startUpdating()) // 弹窗关闭后恢复刷新
-                .show();                               // 显示对话框
+        Dialog.confirm(null, getString(R.string.dialog_confirm_delete_token), getString(R.string.action_confirm), getString(R.string.action_cancel), () -> {
+            viewModel.delete(record, this::refreshTokens);
+            SoundPlayer.play(R.raw.delete);
+            adapter.startUpdating();
+        }, () -> {
+            // 关键点：如果用户取消，必须刷新这个 item，让滑开的卡片弹回原位
+            adapter.notifyItemChanged(position);
+            adapter.startUpdating();
+        });
     }
 
     /**
