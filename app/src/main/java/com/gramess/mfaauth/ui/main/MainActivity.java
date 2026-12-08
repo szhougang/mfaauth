@@ -242,7 +242,7 @@ public class MainActivity extends AppCompatActivity
         // 导致刚滑开的卡片立刻弹回（"停不住"）。弹窗期间必须停掉。
         adapter.stopUpdating();
 
-        new AlertDialog.Builder(AppContext.getContext())      // 对话框构建器
+        new AlertDialog.Builder(this)      // 对话框构建器（必须用 Activity 上下文）
                 .setMessage(R.string.dialog_confirm_delete)  // 正文："确定要删除该条记录吗？"
                 .setCancelable(false)  // 禁止点击外部关闭，防止滑动状态卡死
                 .setNegativeButton(R.string.action_cancel, (d, w) -> {
