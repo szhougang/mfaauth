@@ -12,7 +12,7 @@
     <dimen name="toast_radius">4dp</dimen>
 
     <!-- ==================== Button按钮 ==================== -->
-    <dimen name="button_height">42dp</dimen>
+    <dimen name="button_height">45dp</dimen>
     <dimen name="button_text_size">16sp</dimen>
     <dimen name="button_radius">6dp</dimen>
     <dimen name="button_margin_top">32dp</dimen>
@@ -22,12 +22,6 @@
     <dimen name="input_text_size">14sp</dimen>
     <dimen name="input_margin_horizontal">24dp</dimen>
     <dimen name="input_margin_top">16dp</dimen>
-    <dimen name="input_margin_top_first">64dp</dimen>
     <dimen name="input_padding">12dp</dimen>
-    <dimen name="input_padding_eye">44dp</dimen>
     <dimen name="input_border_bottom">1.5dp</dimen>
-
-    <dimen name="input_eye_size">40dp</dimen>
-    <dimen name="input_eye_padding">8dp</dimen>
-    <dimen name="input_eye_margin_end">4dp</dimen>
 </resources>

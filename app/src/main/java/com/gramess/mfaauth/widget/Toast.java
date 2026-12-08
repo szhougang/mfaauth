@@ -8,10 +8,12 @@ import android.view.WindowManager;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 
 import com.gramess.mfaauth.R;
 import com.gramess.mfaauth.databinding.DialogToastBinding;
+import com.gramess.mfaauth.listener.ClickListener;
 import com.gramess.mfaauth.util.AppActivity;
 import com.gramess.mfaauth.util.AppContext;
 
@@ -34,6 +36,9 @@ public final class Toast
     // 弹窗里的文字控件
     private static TextView messageView;
 
+    // 本次 Toast 消失后的回调（null = 本次没有回调）
+    private static ClickListener dismissCallback;
+
     /**
      * 私有构造方法：工具类不允许 new
      */
@@ -50,7 +55,7 @@ public final class Toast
      */
     public static void show(@NonNull String text)
     {
-        showInternal(text);
+        show(text, null);
     }
 
     /**
@@ -58,15 +63,39 @@ public final class Toast
      */
     public static void show(@StringRes int resId)
     {
-        showInternal(AppContext.getString(resId));
+        show(AppContext.getString(resId), null);
     }
+
+    /**
+     * 显示 Toast，并在消失后回调。
+     *
+     * @param text     提示文字
+     * @param callback 消失后的回调，可为 null
+     */
+    public static void show(@NonNull String text, @Nullable ClickListener callback)
+    {
+        // 子线程调用 → 投递回主线程再显示
+        AppContext.runOnUiThread(() -> showInternal(text, callback));
+    }
+
+    /**
+     * 显示 Toast，文字来自 strings.xml，并在消失后回调。
+     *
+     * @param resId    字符串资源 id
+     * @param callback 消失后的回调，可为 null
+     */
+    public static void show(@StringRes int resId, @Nullable ClickListener callback)
+    {
+        show(AppContext.getString(resId), callback);
+    }
+
 
     // ==================== 内部实现 ====================
 
     /**
      * show() 的真正执行体（已在主线程）
      */
-    private static void showInternal(@NonNull String text)
+    private static void showInternal(@NonNull String text, @Nullable ClickListener callback)
     {
         Activity activity = AppActivity.getCurrentActivity();
 
@@ -84,20 +113,22 @@ public final class Toast
                 {
                     Log.w(TAG, "重试后仍无可用前台页面，本次 show 被丢弃");
                     // Toast 根本没显示出来，但它"不会出现了"这件事已经确定，
+                    // 仍要回调，否则调用方（如"提示后跳转"）会永远卡住
+                    runCallback(callback);
                     return;
                 }
-                showNow(retry, text);
+                showNow(retry, text, callback);
             }, RETRY_DELAY_MS);
             return;
         }
 
-        showNow(activity, text);
+        showNow(activity, text, callback);
     }
 
     /**
      * 真正把 Toast 显示到指定 Activity 上（拆出来便于"延迟重试"复用）
      */
-    private static void showNow(@NonNull Activity activity, @NonNull String text)
+    private static void showNow(@NonNull Activity activity, @NonNull String text, @Nullable ClickListener callback)
     {
         // 正在显示 → 立刻关掉旧的（"新顶旧"，不排队），再显示新的。
         // 注意顺序：必须先 dismiss 再赋新回调，否则旧回调会被新回调覆盖而永远不触发
@@ -110,6 +141,7 @@ public final class Toast
         {
             createDialog(activity);                       // 创建（或复用）弹窗
             messageView.setText(text);                    // 填文字
+            dismissCallback = callback;                   // 记录本次回调
 
             // 淡入：从全透明 → 不透明，200ms
             View content = messageView;
@@ -175,6 +207,10 @@ public final class Toast
     {
         if(dialog == null || !dialog.isShowing() || messageView == null)
         {
+            // 已经没在显示了，但回调还没派发（如页面销毁导致弹窗被系统关闭），
+            // 这里补发一次，保证每个 show 的回调都有终点
+            runCallback(dismissCallback);
+            dismissCallback = null;
             return;
         }
 
@@ -205,5 +241,30 @@ public final class Toast
             dialog = null;
         }
         messageView = null;
+
+        // 先取走再清空：回调里若又调用 Toast.show()，新回调不会被这里误清
+        ClickListener callback = dismissCallback;
+        dismissCallback = null;
+        runCallback(callback);
+    }
+
+    /**
+     * 安全执行回调：隔离调用方抛出的异常，避免把 Toast 自身的清理流程打断
+     */
+    private static void runCallback(@Nullable ClickListener callback)
+    {
+        if(callback == null)
+        {
+            return;
+        }
+
+        try
+        {
+            callback.click();
+        }
+        catch(Exception e)
+        {
+            Log.e(TAG, "Toast 消失回调执行异常", e);
+        }
     }
 }

@@ -99,8 +99,7 @@ public class EditTokenActivity extends AppCompatActivity
         viewModel.update(token);
 
         hideKeyboard();
-        Toast.show(R.string.msg_edit_success);
-        AppContext.postDelayed(this::finish, 800);
+        Toast.show(R.string.msg_edit_success, this::finish);
     }
 
     private void hideKeyboard()

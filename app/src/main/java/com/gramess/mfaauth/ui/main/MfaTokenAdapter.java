@@ -225,7 +225,12 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
             String code = TotpUtil.getCode(token.getSecret());
             binding.tvCode.setText(splitCode(code));
 
-            binding.getRoot().setOnClickListener(v -> clickListener.click(code));
+            binding.getRoot().setOnClickListener(v -> {
+                if(clickListener != null)
+                {
+                    clickListener.click(code);
+                }
+            });
 
             // 长按进入编辑页
             binding.getRoot().setOnLongClickListener(v -> {
