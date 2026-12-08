@@ -53,7 +53,7 @@ public class MainActivity extends AppCompatActivity
     private long lastBackTime = 0L;
 
     private ActivityMainBinding binding;
-    private MfaTokenService viewModel;
+    private MfaTokenService mfaTokenService;
     private MfaTokenAdapter adapter;
 
     private ActivityResultLauncher<String> cameraPermissionLauncher;
@@ -94,7 +94,7 @@ public class MainActivity extends AppCompatActivity
 
     private void setupViewModel()
     {
-        viewModel = new ViewModelProvider(this).get(MfaTokenService.class);
+        mfaTokenService = new ViewModelProvider(this).get(MfaTokenService.class);
         refreshTokens();
     }
 
@@ -104,12 +104,12 @@ public class MainActivity extends AppCompatActivity
      */
     private void refreshTokens()
     {
-        viewModel.loadTokens(() -> AppContext.post(this::applyTokens));
+        mfaTokenService.loadTokens(() -> AppContext.post(this::applyTokens));
     }
 
     private void applyTokens()
     {
-        List<MfaToken> tokens = viewModel.getAllTokens();
+        List<MfaToken> tokens = mfaTokenService.getAllTokens();
         adapter.setTokens(tokens);
 
         if(tokens.isEmpty())
@@ -191,7 +191,7 @@ public class MainActivity extends AppCompatActivity
             // Create and save token（随机分配头像颜色）
             MfaToken token = new MfaToken(name, account, secret, issuer);
             token.setAvatarColor(AvatarColors.random());
-            viewModel.insert(token, this::refreshTokens);
+            mfaTokenService.insert(token, this::refreshTokens);
 
             Toast.show(R.string.token_added);
         }
@@ -284,7 +284,7 @@ public class MainActivity extends AppCompatActivity
         // 导致刚滑开的卡片立刻弹回（"停不住"）。弹窗期间必须停掉。
         adapter.stopUpdating();
         Dialog.confirm(null, getString(R.string.dialog_confirm_delete_token), getString(R.string.action_confirm), getString(R.string.action_cancel), () -> {
-            viewModel.delete(record, this::refreshTokens);
+            mfaTokenService.delete(record, this::refreshTokens);
             SoundPlayer.play(R.raw.delete);
             adapter.startUpdating();
         }, () -> {

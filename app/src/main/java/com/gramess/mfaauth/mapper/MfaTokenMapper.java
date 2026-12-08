@@ -25,7 +25,7 @@ public interface MfaTokenMapper
     /**
      * 同步查询全部令牌——必须在后台线程调用（Room 禁止主线程访问数据库）
      */
-    @Query("SELECT * FROM mfa_tokens ORDER BY created_at DESC")
+    @Query("SELECT * FROM mfa_tokens ORDER BY id DESC")
     List<MfaToken> getAllTokens();
 
     /**
