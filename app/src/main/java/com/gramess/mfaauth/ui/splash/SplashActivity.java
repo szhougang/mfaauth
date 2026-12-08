@@ -29,6 +29,9 @@ public class SplashActivity extends AppCompatActivity
     /** 视图绑定 */
     private ActivitySplashBinding binding;
 
+    /** 跳转任务引用：onDestroy 时只取消自己的任务，不能 cancelAll（会误杀主界面的倒计时刷新） */
+    private final Runnable goMainTask = this::goMain;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState)
     {
@@ -39,7 +42,7 @@ public class SplashActivity extends AppCompatActivity
 
         binding.tvVersion.setText(getString(R.string.version_format, BuildConfig.VERSION_NAME));
 
-        AppContext.postDelayed(this::goMain, SPLASH_DURATION);
+        AppContext.postDelayed(goMainTask, SPLASH_DURATION);
     }
 
     /**
@@ -58,13 +61,16 @@ public class SplashActivity extends AppCompatActivity
     }
 
     /**
-     * 防重复跳转：用户在启动页停留期间按返回键离开 → 取消定时任务
+     * 防重复跳转：用户在启动页停留期间按返回键离开 → 取消自己的定时任务。
+     * 注意：绝不能用 cancelAll()——startActivity + finish() 后主界面会先 onResume
+     * 并把倒计时 tick 投递到全局 Handler，随后本页 onDestroy 才执行，
+     * cancelAll() 会把刚投递的 tick 一并取消，导致倒计时停住不动。
      */
     @Override
     protected void onDestroy()
     {
         super.onDestroy();
-        AppContext.cancelAll();
+        AppContext.cancel(goMainTask);
         binding = null;
     }
 }
