@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ==================== 通用 ==================== -->
+    <string name="app_name">MFA Auth</string>
+    <string name="version_format">版本號：%1$s</string>
+    <string name="copyright">© 2026 Gramess</string>
+
+    <!-- ==================== 操作按鈕 ==================== -->
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">確定</string>
+
+    <!-- ==================== 令牌列表 ==================== -->
+    <string name="tokens">令牌</string>
+    <string name="no_tokens">暫無MFA令牌\n點擊右下角按鈕掃描添加</string>
+    <string name="empty_tokens">暫無數據</string>
+    <string name="token_added">令牌已添加</string>
+
+    <!-- ==================== 掃描 ==================== -->
+    <string name="scan_qr_code">掃描二維碼</string>
+    <string name="scan_hint">將MFA二維碼放入框內</string>
+    <string name="scan_cancelled">掃描已取消</string>
+    <string name="camera_permission_denied">需要相機權限才能掃描二維碼</string>
+    <string name="invalid_qr_code">無效的MFA二維碼</string>
+
+    <!-- ==================== 刪除 ==================== -->
+    <string name="dialog_confirm_delete_token">確定刪除該令牌嗎？</string>
+
+    <!-- ==================== 剪貼板 ==================== -->
+    <string name="msg_copied">已複製到剪貼板</string>
+    <string name="msg_copy_failed">複製失敗</string>
+
+    <!-- 主頁面：按返回鍵的退出確認 -->
+    <string name="main_exit_confirm">再按一次退出程式</string>
+</resources>

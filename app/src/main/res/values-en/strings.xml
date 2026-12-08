@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ==================== Common ==================== -->
+    <string name="app_name">MFA Auth</string>
+    <string name="version_format">Version: %1$s</string>
+    <string name="copyright">© 2026 Gramess</string>
+
+    <!-- ==================== Buttons ==================== -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">OK</string>
+
+    <!-- ==================== Token list ==================== -->
+    <string name="tokens">Tokens</string>
+    <string name="no_tokens">No MFA tokens yet\nTap the button at bottom right to scan and add</string>
+    <string name="empty_tokens">No data</string>
+    <string name="token_added">Token added</string>
+
+    <!-- ==================== Scan ==================== -->
+    <string name="scan_qr_code">Scan QR Code</string>
+    <string name="scan_hint">Place the MFA QR code inside the frame</string>
+    <string name="scan_cancelled">Scanning cancelled</string>
+    <string name="camera_permission_denied">Camera permission is required to scan QR codes</string>
+    <string name="invalid_qr_code">Invalid MFA QR code</string>
+
+    <!-- ==================== Delete ==================== -->
+    <string name="dialog_confirm_delete_token">Delete this token?</string>
+
+    <!-- ==================== Clipboard ==================== -->
+    <string name="msg_copied">Copied to clipboard</string>
+    <string name="msg_copy_failed">Copy failed</string>
+
+    <!-- Main page: exit confirmation on back press -->
+    <string name="main_exit_confirm">Press back again to exit</string>
+</resources>

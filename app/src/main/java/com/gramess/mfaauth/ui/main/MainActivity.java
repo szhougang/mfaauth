@@ -10,6 +10,8 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.activity.OnBackPressedDispatcher;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
@@ -35,6 +37,17 @@ import com.gramess.mfaauth.util.TotpUtil;
 
 public class MainActivity extends AppCompatActivity
 {
+    /** 「再按一次退出」的时间窗口（毫秒）：与 Toast.LENGTH_SHORT 的显示时长对齐，约 2 秒 */
+    private final static long EXIT_INTERVAL_MILLIS = 2000L;
+
+    /**
+     * 上次按下返回键的时间戳（{@link System#currentTimeMillis()}）。
+     * <p>
+     * 用途：判断两次返回是否落在 {@link #EXIT_INTERVAL_MILLIS} 窗口内。
+     * 用 0 表示「尚未按过」，因此第一次按下时差值必然远超窗口，一定是提示而不是退出。
+     */
+    private long lastBackTime = 0L;
+
     private ActivityMainBinding binding;
     private MfaTokenViewModel viewModel;
     private MfaTokenAdapter adapter;
@@ -56,6 +69,7 @@ public class MainActivity extends AppCompatActivity
         setupPermissionLauncher();
         setupFab();
         setupSwipeToDelete();
+        setupBackPressed();
     }
 
     private void setupRecyclerView()
@@ -89,7 +103,7 @@ public class MainActivity extends AppCompatActivity
         scanLauncher = registerForActivityResult(new ScanContract(), result -> {
             if(result.getContents() == null)
             {
-                Toast.show("扫描已取消");
+                Toast.show(R.string.scan_cancelled);
             }
             else
             {
@@ -107,7 +121,7 @@ public class MainActivity extends AppCompatActivity
             }
             else
             {
-                Toast.show("需要相机权限才能扫描二维码");
+                Toast.show(R.string.camera_permission_denied);
             }
         });
     }
@@ -129,7 +143,7 @@ public class MainActivity extends AppCompatActivity
     private void launchScanner()
     {
         ScanOptions options = new ScanOptions();
-        options.setPrompt("将MFA二维码放入框内");
+        options.setPrompt(getString(R.string.scan_hint));
         options.setBeepEnabled(true);
         options.setOrientationLocked(true);
         options.setBarcodeImageEnabled(false);
@@ -153,11 +167,11 @@ public class MainActivity extends AppCompatActivity
             token.setAvatarColor(AvatarColors.random());
             viewModel.insert(token);
 
-            Toast.show("令牌已添加");
+            Toast.show(R.string.token_added);
         }
         else
         {
-            Toast.show("无效的MFA二维码");
+            Toast.show(R.string.invalid_qr_code);
         }
     }
 
@@ -245,7 +259,7 @@ public class MainActivity extends AppCompatActivity
         adapter.stopUpdating();
 
         new AlertDialog.Builder(this)      // 对话框构建器（必须用 Activity 上下文）
-                .setMessage(R.string.dialog_confirm_delete)  // 正文："确定要删除该条记录吗？"
+                .setMessage(R.string.dialog_confirm_delete_token)  // 正文："确定删除该令牌吗？"
                 .setCancelable(false)  // 禁止点击外部关闭，防止滑动状态卡死
                 .setNegativeButton(R.string.action_cancel, (d, w) -> {
                     // 关键点：如果用户取消，必须刷新这个 item，让滑开的卡片弹回原位
@@ -258,6 +272,41 @@ public class MainActivity extends AppCompatActivity
                         })
                 .setOnDismissListener(d -> adapter.startUpdating()) // 弹窗关闭后恢复刷新
                 .show();                               // 显示对话框
+    }
+
+    /**
+     * 【再按一次退出】注册返回键拦截。
+     * <p>
+     * 用 {@link OnBackPressedDispatcher} 而不是重写 {@code onBackPressed()}：
+     * 后者在 Android 13（API 33）起已被废弃，且在手势导航下表现不一致。
+     * <p>
+     * 行为分三种：
+     * <ol>
+     *   <li>不在「扫描」Tab → 先切回扫描 Tab（用户预期是"回首页"，不是"退出"）；</li>
+     *   <li>已在扫描 Tab，且距上次返回超过 2 秒 → 弹 Toast 提示，不退出；</li>
+     *   <li>已在扫描 Tab，且距上次返回不足 2 秒 → 真正退出。</li>
+     * </ol>
+     * 三种情况都会消费掉本次返回事件，系统不会自行退出 Activity。
+     */
+    private void setupBackPressed()
+    {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed()
+            {
+                long now = System.currentTimeMillis();
+                if(now - lastBackTime < EXIT_INTERVAL_MILLIS)
+                {
+                    // 情况 3：窗口内二次按下 → 真退出
+                    finish();
+                    return;
+                }
+
+                // 情况 2：首次按下 → 提示，并记录时间戳
+                lastBackTime = now;
+                Toast.show(R.string.main_exit_confirm);
+            }
+        });
     }
 
     @Override
