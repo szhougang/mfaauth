@@ -1,7 +1,6 @@
 package com.gramess.mfaauth.ui.main;
 
 import android.Manifest;
-import android.bluetooth.le.ScanRecord;
 import android.content.pm.PackageManager;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -9,6 +8,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.OnBackPressedDispatcher;
@@ -24,16 +24,15 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.gramess.mfaauth.R;
-import com.gramess.mfaauth.util.AppActivity;
+import com.gramess.mfaauth.databinding.ActivityMainBinding;
+import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.util.AvatarColors;
 import com.gramess.mfaauth.util.SoundPlayer;
+import com.gramess.mfaauth.util.TotpUtil;
 import com.gramess.mfaauth.widget.Toast;
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
-import com.gramess.mfaauth.entity.MfaToken;
-import com.gramess.mfaauth.databinding.ActivityMainBinding;
-import com.gramess.mfaauth.util.TotpUtil;
 
 public class MainActivity extends AppCompatActivity
 {
@@ -59,6 +58,9 @@ public class MainActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
+
+        // 防止截屏
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
