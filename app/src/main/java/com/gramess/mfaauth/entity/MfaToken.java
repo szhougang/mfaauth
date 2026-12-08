@@ -42,7 +42,6 @@ public class MfaToken
     {
         return id;
     }
-
     public void setId(int id)
     {
         this.id = id;
@@ -53,7 +52,6 @@ public class MfaToken
     {
         return name;
     }
-
     public void setName(@NonNull String name)
     {
         this.name = name;
@@ -63,7 +61,6 @@ public class MfaToken
     {
         return account;
     }
-
     public void setAccount(String account)
     {
         this.account = account;
@@ -74,7 +71,6 @@ public class MfaToken
     {
         return secret;
     }
-
     public void setSecret(@NonNull String secret)
     {
         this.secret = secret;
@@ -84,7 +80,6 @@ public class MfaToken
     {
         return issuer;
     }
-
     public void setIssuer(String issuer)
     {
         this.issuer = issuer;
@@ -94,7 +89,6 @@ public class MfaToken
     {
         return createdAt;
     }
-
     public void setCreatedAt(long createdAt)
     {
         this.createdAt = createdAt;
@@ -104,9 +98,22 @@ public class MfaToken
     {
         return avatarColor;
     }
-
     public void setAvatarColor(int avatarColor)
     {
         this.avatarColor = avatarColor;
+    }
+
+    @Override
+    public String toString()
+    {
+        return "MfaToken{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", account='" + account + '\'' +
+                ", secret='" + secret + '\'' +
+                ", issuer='" + issuer + '\'' +
+                ", createdAt=" + createdAt +
+                ", avatarColor=" + avatarColor +
+                '}';
     }
 }

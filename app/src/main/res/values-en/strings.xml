@@ -30,6 +30,9 @@
     <string name="msg_copied">Copied to clipboard</string>
     <string name="msg_copy_failed">Copy failed</string>
 
+    <!-- Main page: exit confirmation on back press -->
+    <string name="main_exit_confirm">Press back again to exit</string>
+
     <!-- ==================== Edit token ==================== -->
     <string name="title_edit_token">Edit Token</string>
     <string name="hint_edit_name">Name</string>

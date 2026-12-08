@@ -30,6 +30,9 @@
     <string name="msg_copied">已複製到剪貼板</string>
     <string name="msg_copy_failed">複製失敗</string>
 
+    <!-- 主頁面：按返回鍵的退出確認 -->
+    <string name="main_exit_confirm">再按一次退出程式</string>
+
     <!-- ==================== 編輯令牌 ==================== -->
     <string name="title_edit_token">編輯令牌</string>
     <string name="hint_edit_name">名稱</string>

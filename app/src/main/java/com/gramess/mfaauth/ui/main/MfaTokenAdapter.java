@@ -1,28 +1,21 @@
 package com.gramess.mfaauth.ui.main;
 
-import android.bluetooth.le.ScanRecord;
 import android.graphics.drawable.Drawable;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.gramess.mfaauth.R;
 import com.gramess.mfaauth.databinding.ItemMfaTokenBinding;
 import com.gramess.mfaauth.entity.MfaToken;
-import com.gramess.mfaauth.listener.ClickListener;
 import com.gramess.mfaauth.listener.OnClickListener;
 import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.util.ItemDiffer;
 import com.gramess.mfaauth.util.TotpUtil;
-import com.gramess.mfaauth.view.CountdownRingView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,8 +28,8 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
     // DiffUtil 比较器：教 ListAdapter 怎么判断"是不是同一条"
     private final static DiffUtil.ItemCallback<MfaToken> DIFF = ItemDiffer.of(MfaToken::getId, item -> item.getId());   // id一致、时间一致、内容一致、格式一致
 
-
-    private final OnClickListener<String> clickListener;
+    /** 点击列表项：复制code */
+    private OnClickListener<String> clickListener;
 
     /** 长按列表项：进入编辑页（用 id 跳转） */
     private OnClickListener<MfaToken> longClickListener;
@@ -44,10 +37,17 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
     private List<MfaToken> tokens = new ArrayList<>();
     private boolean ticking = false;
 
-    public MfaTokenAdapter(@NonNull OnClickListener<String> clickListener)
+    public MfaTokenAdapter()
     {
         super(DIFF);
-        this.clickListener = clickListener;
+    }
+
+    /**
+     * 设置点击回调（复制code）
+     */
+    public void setOnClickListener(OnClickListener<String> listener)
+    {
+        this.clickListener = listener;
     }
 
     /**
@@ -113,7 +113,7 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
     @Override
     public void onBindViewHolder(@NonNull VH holder, int position)
     {
-        holder.bind(tokens.get(position), clickListener);
+        holder.bind(tokens.get(position), clickListener, longClickListener);
         applyTopMargin(holder, position);
     }
 
@@ -195,7 +195,7 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
             this.binding = binding;
         }
 
-        public void bind(MfaToken token, OnClickListener<String> clickListener)
+        public void bind(MfaToken token, OnClickListener<String> clickListener, OnClickListener<MfaToken> longClickListener)
         {
             binding.tvName.setText(token.getName());
 

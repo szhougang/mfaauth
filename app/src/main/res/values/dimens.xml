@@ -14,7 +14,7 @@
     <!-- ==================== Button按钮 ==================== -->
     <dimen name="button_height">42dp</dimen>
     <dimen name="button_text_size">16sp</dimen>
-    <dimen name="button_radius">21dp</dimen>
+    <dimen name="button_radius">6dp</dimen>
     <dimen name="button_margin_top">32dp</dimen>
 
     <!-- ==================== input输入框 ==================== -->

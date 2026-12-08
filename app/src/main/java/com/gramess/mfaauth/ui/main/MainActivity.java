@@ -26,8 +26,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.gramess.mfaauth.R;
 import com.gramess.mfaauth.databinding.ActivityMainBinding;
-import com.gramess.mfaauth.ui.edit.EditTokenActivity;
 import com.gramess.mfaauth.entity.MfaToken;
+import com.gramess.mfaauth.ui.edit.EditTokenActivity;
 import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.util.AvatarColors;
 import com.gramess.mfaauth.util.SoundPlayer;
@@ -78,7 +78,8 @@ public class MainActivity extends AppCompatActivity
 
     private void setupRecyclerView()
     {
-        adapter = new MfaTokenAdapter(code -> AppContext.copyToClipboard("mfa", code));
+        adapter = new MfaTokenAdapter();
+        adapter.setOnClickListener(code -> AppContext.copyToClipboard("mfa", code));
         adapter.setOnLongClickListener(token -> {
             Intent intent = new Intent(this, EditTokenActivity.class);
             intent.putExtra(EditTokenActivity.EXTRA_TOKEN_ID, token.getId());
