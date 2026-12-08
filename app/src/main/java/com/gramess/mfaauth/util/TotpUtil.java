@@ -3,6 +3,7 @@ package com.gramess.mfaauth.util;
 import com.gramess.mfaauth.crypto.Base32;
 
 import java.net.URLDecoder;
+import java.util.Locale;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -51,7 +52,7 @@ public class TotpUtil
             // 将截断哈希值转换为6位十进制数字验证码
             truncatedHash &= 0x7FFFFFFF;
             truncatedHash %= 1000000;
-            return String.format("%06d", truncatedHash);
+            return String.format(Locale.getDefault(), "%06d", truncatedHash);
         }
         catch(Exception e)
         {

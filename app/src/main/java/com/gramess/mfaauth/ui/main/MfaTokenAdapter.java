@@ -1,6 +1,7 @@
 package com.gramess.mfaauth.ui.main;
 
 import android.bluetooth.le.ScanRecord;
+import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.LayoutInflater;
@@ -199,6 +200,15 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
             }
 
             binding.tvAvatar.setText(buildAvatarText(token));
+
+            // 应用头像底色：随机分配的颜色已持久化到数据库，直接读取
+            Drawable avatarBg = binding.tvAvatar.getBackground().mutate();
+            int avatarColor = token.getAvatarColor();
+            if(avatarColor != 0)
+            {
+                avatarBg.setTint(avatarColor);
+                binding.tvAvatar.setBackground(avatarBg);
+            }
 
             // Generate and display TOTP code, 3 位一组空格分隔
             String code = TotpUtil.getCode(token.getSecret());

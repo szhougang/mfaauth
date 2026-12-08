@@ -24,6 +24,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.gramess.mfaauth.R;
 import com.gramess.mfaauth.util.AppActivity;
 import com.gramess.mfaauth.util.AppContext;
+import com.gramess.mfaauth.util.AvatarColors;
 import com.gramess.mfaauth.util.SoundPlayer;
 import com.gramess.mfaauth.widget.Toast;
 import com.journeyapps.barcodescanner.ScanContract;
@@ -147,8 +148,9 @@ public class MainActivity extends AppCompatActivity
             String secret = tokenInfo[2];
             String issuer = tokenInfo[3];
 
-            // Create and save token
+            // Create and save token（随机分配头像颜色）
             MfaToken token = new MfaToken(name, account, secret, issuer);
+            token.setAvatarColor(AvatarColors.random());
             viewModel.insert(token);
 
             Toast.show("令牌已添加");

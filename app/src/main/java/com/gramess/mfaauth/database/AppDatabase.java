@@ -2,17 +2,30 @@ package com.gramess.mfaauth.database;
 
 import android.content.Context;
 
+import androidx.annotation.NonNull;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.migration.Migration;
+import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.mapper.MfaTokenMapper;
 
-@Database(entities = {MfaToken.class}, version = 1, exportSchema = false)
+@Database(entities = {MfaToken.class}, version = 2, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase
 {
     private static volatile AppDatabase INSTANCE;
+
+    /** v1 → v2：mfa_tokens 表新增 avatar_color 列（头像底色） */
+    private final static Migration MIGRATION_1_2 = new Migration(1, 2)
+    {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database)
+        {
+            database.execSQL("ALTER TABLE mfa_tokens ADD COLUMN avatar_color INTEGER NOT NULL DEFAULT 0");
+        }
+    };
 
     public abstract MfaTokenMapper mfaTokenDao();
 
@@ -24,7 +37,9 @@ public abstract class AppDatabase extends RoomDatabase
             {
                 if(INSTANCE == null)
                 {
-                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(), AppDatabase.class, "mfa_scanner_database").build();
+                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(), AppDatabase.class, "mfa_scanner_database")
+                            .addMigrations(MIGRATION_1_2)
+                            .build();
                 }
             }
         }

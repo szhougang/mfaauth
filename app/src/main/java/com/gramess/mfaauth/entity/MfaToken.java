@@ -24,6 +24,10 @@ public class MfaToken
     @ColumnInfo(name = "created_at")
     private long createdAt;
 
+    /** 头像底色（ARGB，随机分配后持久化） */
+    @ColumnInfo(name = "avatar_color")
+    private int avatarColor = 0;
+
     public MfaToken(@NonNull String name, String account, @NonNull String secret, String issuer)
     {
         this.name = name;
@@ -94,5 +98,15 @@ public class MfaToken
     public void setCreatedAt(long createdAt)
     {
         this.createdAt = createdAt;
+    }
+
+    public int getAvatarColor()
+    {
+        return avatarColor;
+    }
+
+    public void setAvatarColor(int avatarColor)
+    {
+        this.avatarColor = avatarColor;
     }
 }
