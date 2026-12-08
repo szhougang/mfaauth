@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MFAAuth" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary colors -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorSecondaryVariant">@color/accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Window background -->
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+
+    <!-- 启动页专用主题：白色 windowBackground 保证冷启动第一帧无闪烁 -->
+    <style name="Theme.MFAAuth.Splash" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/white</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!--
+      用来控制 ActionBar/MaterialToolbar 上图标和文字的颜色
+     -->
+    <style name="Theme.MFAAuth.ActionBarTheme" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar">
+        <!-- 控制 Toolbar 上图标和文字的颜色（包括三个点、返回箭头、标题）（没效果） -->
+        <!-- <item name="colorOnSurface">@color/white</item> -->
+
+        <!-- 溢出菜单图标（三个点）颜色 -->
+        <item name="colorControlNormal">@color/white</item>
+
+        <!-- 溢出菜单图标（三个点）内标题文字颜色 -->
+        <item name="android:textColorPrimary">@color/text_primary</item>
+
+        <!-- 菜单项文字颜色（弹出菜单） -->
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+    </style>
+
+    <!--
+      用来控制MaterialToolbar上的标题文字
+     -->
+    <style name="Theme.MFAAuth.ToolbarTitleText" parent="TextAppearance.MaterialComponents.Headline6">
+        <!-- 字号 -->
+        <item name="android:textSize">@dimen/toolbar_title_size</item>
+
+        <!-- 加粗（可选） -->
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <!--
+      【居中 Toast 弹窗专用主题】（仿微信小程序 showToast）
+      与上面 LoadingDialog 的区别：
+        backgroundDimAmount  0   → Toast 不需要把背景变暗（Toast 是轻提示，不是模态）
+        windowAnimationStyle @null → 系统动画关掉，淡入淡出由 Toast 代码控制
+      其余相同：透明背景、无标题、非浮动（配合代码把窗口设为"不拦截触摸"）。
+    -->
+    <style name="Theme.MFAAuth.ToastDialog" parent="Theme.MaterialComponents.Dialog">
+        <!-- 让 Dialog 的背景完全透明，这样才能透出我们自己画的半透明黑底 -->
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <!-- 去除标题栏 -->
+        <item name="android:windowNoTitle">true</item>
+        <!-- 悬浮窗模式 -->
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:backgroundDimAmount">0</item>
+        <!-- 去掉进出场动画（我们用代码做了淡入淡出） -->
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

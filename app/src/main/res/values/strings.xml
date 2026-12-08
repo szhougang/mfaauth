@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MFA Auth</string>
+    <string name="tokens">令牌</string>
+    <string name="scan_qr_code">扫描二维码</string>
+    <string name="scan_hint">将MFA二维码放入框内</string>
+    <string name="scan_cancelled">扫描已取消</string>
+    <string name="camera_permission_denied">需要相机权限才能扫描二维码</string>
+    <string name="invalid_qr_code">无效的MFA二维码</string>
+    <string name="token_added">令牌已添加</string>
+    <string name="no_tokens">暂无MFA令牌\n点击右下角按钮扫描添加</string>
+    <string name="empty_tokens">暂无数据</string>
+
+    <string name="msg_copied">已复制到剪贴板</string>
+    <string name="msg_copy_failed">复制失败</string>
+
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确定</string>
+
+    <string name="dialog_confirm_delete">确定要删除该条记录吗？</string>
+
+    <string name="version_format">版本号：%1$s</string>
+    <string name="copyright">© 2026 Gramess</string>
+</resources>

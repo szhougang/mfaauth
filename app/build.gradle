@@ -1,0 +1,102 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 加载 keystore 配置（签名敏感信息，单独存放）
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    namespace 'com.gramess.mfaauth'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.gramess.mfascanner"
+        minSdk 24
+        targetSdk 34
+        versionCode 4
+        versionName "1.0.4"
+
+        // 暴露给 BuildConfig 供 AboutActivity 动态展示
+        buildConfigField "int", "MIN_SDK_VERSION", "24"
+        buildConfigField "int", "TARGET_SDK_VERSION", "34"
+        buildConfigField "int", "COMPILE_SDK_VERSION", "36"
+        // 编译时间
+        buildConfigField "String", "BUILD_TIME", "\"${new Date().format('yyyy-MM-dd HH:mm:ss', TimeZone.getDefault())}\""
+        // Gradle 版本
+        buildConfigField "String", "GRADLE_VERSION", "\"${gradle.gradleVersion}\""
+        // Android Gradle Plugin 版本
+        buildConfigField "String", "AGP_VERSION", "\"${com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION}\""
+    }
+
+    buildFeatures {
+        viewBinding true
+        dataBinding true
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(keystoreProperties['storeFile'])
+            storePassword keystoreProperties['storePassword']
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // 自动用 release 签名配置签名
+            signingConfig signingConfigs.release
+        }
+        debug {
+            // 让 debug 包也用同一个 release 签名，避免不同签名导致本地与正式包冲突
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        // 自定义 release APK 文件名：应用名-版本号-release.apk
+        variant.outputs.each { output ->
+            def appName = "mfaauth"
+            // 新 API 中 versionName 和 buildType 直接可取
+            def versionName = output.versionName.getOrNull() ?: "unknown"
+            def buildType = variant.buildType
+            def datetime = new Date().format("yyyyMMdd-HHmmss")
+            output.outputFileName.set("${appName}-${versionName}-${buildType}-${datetime}.apk")
+        }
+    }
+}
+
+dependencies {
+    // AndroidX
+    implementation 'androidx.core:core:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.fragment:fragment:1.6.2'
+    implementation 'androidx.activity:activity:1.8.2'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+
+    // ZXing for QR scanning
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+
+    // Room for storing MFA tokens
+    implementation 'androidx.room:room-runtime:2.6.1'
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+
+    // Test
+    testImplementation 'junit:junit:4.13.2'
+}

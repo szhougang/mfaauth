@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  【居中 Toast 的布局】—— 结构非常简单，就一个居中的 TextView：
+
+  外层 FrameLayout 铺满全屏，只负责把文字"顶"到屏幕正中央。
+  注意这一层【故意】不设 clickable/focusable（跟 dialog_loading.xml 相反）：
+    Toast 不应该挡住用户的操作 —— 点击是否穿透由代码里
+    Toast 给窗口加的 FLAG_NOT_TOUCHABLE 控制，布局保持"不吃事件"即可。
+
+  文字样式（对齐微信小程序 showToast）：
+    15sp 白字、行距 1.2、水平垂直居中、最多两行。
+  maxWidth 不在这里写死（XML 的 maxWidth 单位是 px 不好适配），
+  由代码按"屏幕宽度 - 左右各 48dp"动态设置，长文案自动换行。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <!--
+      gravity="center_horizontal"：控件自身居中
+      layout_gravity="center_horizontal"：自己内部的内容居中
+    -->
+    <TextView
+            android:id="@+id/tv_toast_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginHorizontal="15dp"
+            android:layout_marginTop="210dp"
+            android:gravity="center_horizontal"
+            android:padding="10dp"
+            android:background="@drawable/bg_toast"
+            android:lineSpacingMultiplier="1.2"
+            android:maxLines="10"
+            android:ellipsize="end"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            tools:text="注册成功" />
+</FrameLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary colors -->
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="primary_light">#5E92F3</color>
+    
+    <!-- Accent color -->
+    <color name="accent">#00BFA5</color>
+    
+    <!-- Basic colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="background">#F5F7FA</color>
+    
+    <!-- Text colors -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    
+    <!-- Divider -->
+    <color name="divider">#E0E0E0</color>
+
+    <!-- Token list item -->
+    <color name="avatar_bg">#B07A34</color>
+    <color name="avatar_text">#FFFFFF</color>
+    <color name="ring_track">#22000000</color>
+    <color name="ring_progress">#424242</color>
+    
+    <!-- Status colors -->
+    <color name="red">#D32F2F</color>
+    <color name="green">#4CAF50</color>
+</resources>
