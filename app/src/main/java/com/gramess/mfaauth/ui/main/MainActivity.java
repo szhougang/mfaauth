@@ -87,12 +87,12 @@ public class MainActivity extends AppCompatActivity
 
             if(tokens.isEmpty())
             {
-                binding.textEmpty.setVisibility(View.VISIBLE);
+                binding.tvEmpty.setVisibility(View.VISIBLE);
                 binding.recyclerView.setVisibility(View.GONE);
             }
             else
             {
-                binding.textEmpty.setVisibility(View.GONE);
+                binding.tvEmpty.setVisibility(View.GONE);
                 binding.recyclerView.setVisibility(View.VISIBLE);
             }
         });
