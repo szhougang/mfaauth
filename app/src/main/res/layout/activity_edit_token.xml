@@ -24,38 +24,54 @@
             app:title="@string/title_edit_token"
             app:titleCentered="true" />
 
+    <!-- 名称标题 -->
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/input_margin_horizontal"
+            android:layout_marginTop="@dimen/input_margin_top_first"
+            android:text="@string/label_name"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
     <!-- 名称 -->
     <EditText
             android:id="@+id/et_name"
             android:layout_width="match_parent"
             android:layout_height="@dimen/input_height"
             android:layout_marginHorizontal="@dimen/input_margin_horizontal"
-            android:layout_marginTop="@dimen/input_margin_top_first"
+            android:layout_marginTop="6dp"
             android:background="@drawable/bg_login_input"
-            android:hint="@string/hint_edit_name"
             android:importantForAutofill="no"
             android:inputType="text"
             android:maxLines="1"
             android:paddingHorizontal="@dimen/input_padding"
             android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_secondary"
             android:textSize="@dimen/input_text_size" />
 
-    <!-- 颁发者 -->
+    <!-- 账户标题 -->
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/input_margin_horizontal"
+            android:layout_marginTop="@dimen/input_margin_top"
+            android:text="@string/label_account"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+    <!-- 账户 -->
     <EditText
-            android:id="@+id/et_issuer"
+            android:id="@+id/et_account"
             android:layout_width="match_parent"
             android:layout_height="@dimen/input_height"
             android:layout_marginHorizontal="@dimen/input_margin_horizontal"
-            android:layout_marginTop="@dimen/input_margin_top"
+            android:layout_marginTop="6dp"
             android:background="@drawable/bg_login_input"
-            android:hint="@string/hint_edit_issuer"
             android:importantForAutofill="no"
             android:inputType="text"
             android:maxLines="1"
             android:paddingHorizontal="@dimen/input_padding"
             android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_secondary"
             android:textSize="@dimen/input_text_size" />
 
     <!-- 保存按钮 -->
