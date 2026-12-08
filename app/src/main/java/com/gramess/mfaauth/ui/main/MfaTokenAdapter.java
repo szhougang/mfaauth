@@ -225,6 +225,7 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
             String code = TotpUtil.getCode(token.getSecret());
             binding.tvCode.setText(splitCode(code));
 
+            // 点击则复制code
             binding.getRoot().setOnClickListener(v -> {
                 if(clickListener != null)
                 {
@@ -258,6 +259,7 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
             {
                 return code == null ? "" : code;
             }
+
             StringBuilder sb = new StringBuilder();
             for(int i = 0; i < code.length(); i++)
             {
@@ -281,6 +283,7 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
             {
                 return "?";
             }
+
             source = source.trim();
             String[] words = source.split("[\\s\\-_]+");
             if(words.length >= 2 && !words[0].isEmpty() && !words[1].isEmpty())

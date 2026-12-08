@@ -27,16 +27,17 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.gramess.mfaauth.R;
 import com.gramess.mfaauth.databinding.ActivityMainBinding;
 import com.gramess.mfaauth.entity.MfaToken;
+import com.gramess.mfaauth.service.MfaTokenService;
 import com.gramess.mfaauth.ui.edit.EditTokenActivity;
 import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.util.AvatarColors;
 import com.gramess.mfaauth.util.SoundPlayer;
 import com.gramess.mfaauth.util.TotpUtil;
-
-import java.util.List;
 import com.gramess.mfaauth.widget.Toast;
 import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
+
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity
 {
@@ -52,7 +53,7 @@ public class MainActivity extends AppCompatActivity
     private long lastBackTime = 0L;
 
     private ActivityMainBinding binding;
-    private MfaTokenViewModel viewModel;
+    private MfaTokenService viewModel;
     private MfaTokenAdapter adapter;
 
     private ActivityResultLauncher<String> cameraPermissionLauncher;
@@ -93,7 +94,7 @@ public class MainActivity extends AppCompatActivity
 
     private void setupViewModel()
     {
-        viewModel = new ViewModelProvider(this).get(MfaTokenViewModel.class);
+        viewModel = new ViewModelProvider(this).get(MfaTokenService.class);
         refreshTokens();
     }
 

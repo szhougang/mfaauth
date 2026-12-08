@@ -13,7 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.gramess.mfaauth.R;
 import com.gramess.mfaauth.databinding.ActivityEditTokenBinding;
 import com.gramess.mfaauth.entity.MfaToken;
-import com.gramess.mfaauth.ui.main.MfaTokenViewModel;
+import com.gramess.mfaauth.service.MfaTokenService;
 import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.widget.Toast;
 
@@ -28,7 +28,7 @@ public class EditTokenActivity extends AppCompatActivity
     public final static String EXTRA_TOKEN_ID = "extra_token_id";
 
     private ActivityEditTokenBinding binding;
-    private MfaTokenViewModel viewModel;
+    private MfaTokenService viewModel;
 
     /** 当前编辑的令牌；onCreate 后由异步回调填充（null 表示尚未回填） */
     private MfaToken token;
@@ -41,7 +41,7 @@ public class EditTokenActivity extends AppCompatActivity
         binding = ActivityEditTokenBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        viewModel = new ViewModelProvider(this).get(MfaTokenViewModel.class);
+        viewModel = new ViewModelProvider(this).get(MfaTokenService.class);
 
         binding.toolbar.setNavigationOnClickListener(v -> finish());
 

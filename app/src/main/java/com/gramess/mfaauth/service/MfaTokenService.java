@@ -1,19 +1,19 @@
-package com.gramess.mfaauth.ui.main;
+package com.gramess.mfaauth.service;
 
 import android.app.Application;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 
-import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.database.MfaTokenRepository;
+import com.gramess.mfaauth.entity.MfaToken;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class MfaTokenViewModel extends AndroidViewModel
+public class MfaTokenService extends AndroidViewModel
 {
     private final MfaTokenRepository repository;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -21,7 +21,7 @@ public class MfaTokenViewModel extends AndroidViewModel
     /** 内存缓存：getAllTokens() 直接返回它；loadTokens() 从数据库刷新 */
     private List<MfaToken> tokens = new ArrayList<>();
 
-    public MfaTokenViewModel(@NonNull Application application)
+    public MfaTokenService(@NonNull Application application)
     {
         super(application);
         repository = new MfaTokenRepository(application);
