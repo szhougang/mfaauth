@@ -12,7 +12,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.mapper.MfaTokenMapper;
 
-@Database(entities = {MfaToken.class}, version = 2, exportSchema = false)
+@Database(entities = {MfaToken.class}, version = 3, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase
 {
     private static volatile AppDatabase INSTANCE;
@@ -27,6 +27,16 @@ public abstract class AppDatabase extends RoomDatabase
         }
     };
 
+    /** v2 → v3：mfa_tokens 表新增 updated_at 列（最后更新时间） */
+    private final static Migration MIGRATION_2_3 = new Migration(2, 3)
+    {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database)
+        {
+            database.execSQL("ALTER TABLE mfa_tokens ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0");
+        }
+    };
+
     public abstract MfaTokenMapper mfaTokenDao();
 
     public static AppDatabase getDatabase(final Context context)
@@ -38,7 +48,7 @@ public abstract class AppDatabase extends RoomDatabase
                 if(INSTANCE == null)
                 {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(), AppDatabase.class, "mfa_scanner_database")
-                            .addMigrations(MIGRATION_1_2)
+                            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                             .build();
                 }
             }

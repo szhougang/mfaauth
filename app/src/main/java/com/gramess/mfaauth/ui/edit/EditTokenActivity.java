@@ -96,6 +96,7 @@ public class EditTokenActivity extends AppCompatActivity
         token.setName(name);
         token.setAccount(account.isEmpty() ? null : account);
         token.setIssuer(issuer.isEmpty() ? null : issuer);
+        token.setUpdatedAt(System.currentTimeMillis());
         viewModel.update(token);
 
         hideKeyboard();

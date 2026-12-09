@@ -21,12 +21,16 @@ public class MfaToken
 
     private String issuer;
 
-    @ColumnInfo(name = "created_at")
-    private long createdAt;
-
     /** 头像底色（ARGB，随机分配后持久化） */
     @ColumnInfo(name = "avatar_color")
     private int avatarColor = 0;
+
+    @ColumnInfo(name = "created_at")
+    private long createdAt;
+
+    /** 最后更新时间（毫秒时间戳）：修改名称/账户/颁发者时刷新 */
+    @ColumnInfo(name = "updated_at")
+    private long updatedAt;
 
     public MfaToken(@NonNull String name, String account, @NonNull String secret, String issuer)
     {
@@ -35,6 +39,7 @@ public class MfaToken
         this.secret = secret;
         this.issuer = issuer;
         this.createdAt = System.currentTimeMillis();
+        this.updatedAt = this.createdAt;
     }
 
     // Getters and Setters
@@ -94,6 +99,15 @@ public class MfaToken
         this.createdAt = createdAt;
     }
 
+    public long getUpdatedAt()
+    {
+        return updatedAt;
+    }
+    public void setUpdatedAt(long updatedAt)
+    {
+        this.updatedAt = updatedAt;
+    }
+
     public int getAvatarColor()
     {
         return avatarColor;
@@ -113,6 +127,7 @@ public class MfaToken
                 ", secret='" + secret + '\'' +
                 ", issuer='" + issuer + '\'' +
                 ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
                 ", avatarColor=" + avatarColor +
                 '}';
     }
