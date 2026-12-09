@@ -28,7 +28,7 @@ public class EditTokenActivity extends AppCompatActivity
     public final static String EXTRA_TOKEN_ID = "extra_token_id";
 
     private ActivityEditTokenBinding binding;
-    private MfaTokenService viewModel;
+    private MfaTokenService mfaTokenService;
 
     /** 当前编辑的令牌；onCreate 后由异步回调填充（null 表示尚未回填） */
     private MfaToken token;
@@ -41,7 +41,7 @@ public class EditTokenActivity extends AppCompatActivity
         binding = ActivityEditTokenBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        viewModel = new ViewModelProvider(this).get(MfaTokenService.class);
+        mfaTokenService = new ViewModelProvider(this).get(MfaTokenService.class);
 
         binding.toolbar.setNavigationOnClickListener(v -> finish());
 
@@ -53,7 +53,7 @@ public class EditTokenActivity extends AppCompatActivity
         }
 
         // 异步加载：仅首次回调回填表单（token != null 说明已回填，忽略后续回调）
-        viewModel.getTokenById(id, t -> AppContext.post(() -> {
+        mfaTokenService.getTokenById(id, t -> AppContext.post(() -> {
             if(isFinishing() || isDestroyed())
             {
                 return;
@@ -63,6 +63,7 @@ public class EditTokenActivity extends AppCompatActivity
                 finish();
                 return;
             }
+
             if(token == null)
             {
                 token = t;
@@ -97,7 +98,7 @@ public class EditTokenActivity extends AppCompatActivity
         token.setAccount(account.isEmpty() ? null : account);
         token.setIssuer(issuer.isEmpty() ? null : issuer);
         token.setUpdatedAt(System.currentTimeMillis());
-        viewModel.update(token);
+        mfaTokenService.update(token);
 
         hideKeyboard();
         Toast.show(R.string.msg_edit_success, this::finish);
