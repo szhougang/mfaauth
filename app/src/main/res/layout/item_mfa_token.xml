@@ -13,8 +13,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:paddingHorizontal="@dimen/white_space"
-            android:paddingVertical="8dp"
+            android:padding="@dimen/white_space"
             android:gravity="center_vertical">
 
         <TextView
@@ -46,7 +45,7 @@
                     android:textColor="@color/text_primary"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    tools:text="CRCE-EC Maintain" />
+                    tools:text="CRCE-EC" />
 
             <TextView
                     android:id="@+id/tv_account"
@@ -57,7 +56,7 @@
                     android:maxLines="1"
                     android:textColor="@color/text_secondary"
                     android:textSize="10sp"
-                    tools:text="zhangsan@example.com" />
+                    tools:text="zhangsan" />
 
 
             <TextView
