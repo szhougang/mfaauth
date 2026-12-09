@@ -72,22 +72,16 @@ public final class SoundPlayer
             return;
         }
 
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-        {
-            AudioAttributes attrs = new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)              // 改用媒体音量，兼容性更好
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build();
+        // minSdk 31，AudioAttributes.Builder 构造方式（API 21+）全版本可用
+        AudioAttributes attrs = new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)              // 改用媒体音量，兼容性更好
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build();
 
-            soundPool = new SoundPool.Builder()
-                    .setMaxStreams(5)
-                    .setAudioAttributes(attrs)
-                    .build();
-        }
-        else
-        {
-            soundPool = new SoundPool(5, AudioManager.STREAM_MUSIC, 0);
-        }
+        soundPool = new SoundPool.Builder()
+                .setMaxStreams(5)
+                .setAudioAttributes(attrs)
+                .build();
 
         // 全局只设一次监听器：任何音效加载完成后，立即播放它
         if(!listenerSet)

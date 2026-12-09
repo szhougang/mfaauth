@@ -15,14 +15,14 @@ android {
 
     defaultConfig {
         applicationId "com.gramess.mfascanner"
-        minSdk 24
-        targetSdk 34
-        versionCode 4
-        versionName "1.0.4"
+        minSdk 31
+        targetSdk 36
+        versionCode 1
+        versionName "1.0.0"
 
         // 暴露给 BuildConfig 供 AboutActivity 动态展示
-        buildConfigField "int", "MIN_SDK_VERSION", "24"
-        buildConfigField "int", "TARGET_SDK_VERSION", "34"
+        buildConfigField "int", "MIN_SDK_VERSION", "31"
+        buildConfigField "int", "TARGET_SDK_VERSION", "36"
         buildConfigField "int", "COMPILE_SDK_VERSION", "36"
         // 编译时间
         buildConfigField "String", "BUILD_TIME", "\"${new Date().format('yyyy-MM-dd HH:mm:ss', TimeZone.getDefault())}\""
