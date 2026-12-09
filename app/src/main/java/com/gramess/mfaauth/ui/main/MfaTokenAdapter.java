@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
@@ -26,7 +27,9 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
     private final static long TICK_INTERVAL = 1000L;
 
     // DiffUtil 比较器：教 ListAdapter 怎么判断"是不是同一条"
-    private final static DiffUtil.ItemCallback<MfaToken> DIFF = ItemDiffer.of(MfaToken::getId, item -> item.getId());   // id一致、时间一致、内容一致、格式一致
+    private final static DiffUtil.ItemCallback<MfaToken> DIFF = ItemDiffer.of(MfaToken::getId, MfaToken::getId);   // id一致、时间一致、内容一致、格式一致
+
+    private final static Object PAYLOAD_COUNTDOWN = new Object();
 
     /** 点击列表项：复制code */
     private OnClickListener<String> clickListener;
@@ -34,7 +37,6 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
     /** 长按列表项：进入编辑页（用 id 跳转） */
     private OnClickListener<MfaToken> longClickListener;
 
-    private List<MfaToken> tokens = new ArrayList<>();
     private boolean ticking = false;
 
     public MfaTokenAdapter()
@@ -84,22 +86,16 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
 
     private long lastStep = -1;
 
-    public void setTokens(List<MfaToken> tokens)
-    {
-        this.tokens = tokens == null ? new ArrayList<>() : tokens;
-        notifyDataSetChanged();
-    }
-
     /**
      * 获取指定位置的令牌（数据源是 tokens 字段，不是 ListAdapter 的 currentList）
      */
     public MfaToken getTokenAt(int position)
     {
-        if(position < 0 || position >= tokens.size())
+        if(position < 0 || position >= getItemCount())
         {
             return null;
         }
-        return tokens.get(position);
+        return getItem(position);
     }
 
     @NonNull
@@ -113,25 +109,9 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
     @Override
     public void onBindViewHolder(@NonNull VH holder, int position)
     {
-        holder.bind(tokens.get(position), clickListener, longClickListener);
+        holder.bind(getItem(position), clickListener, longClickListener);
         applyTopMargin(holder, position);
     }
-
-    @Override
-    public int getItemCount()
-    {
-        return tokens.size();
-    }
-
-    private void notifyCountdownChanged()
-    {
-        for(int i = 0; i < tokens.size(); i++)
-        {
-            notifyItemChanged(i, PAYLOAD_COUNTDOWN);
-        }
-    }
-
-    private static final Object PAYLOAD_COUNTDOWN = new Object();
 
     @Override
     public void onBindViewHolder(@NonNull VH holder, int position, @NonNull List<Object> payloads)
@@ -162,6 +142,14 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
     {
         ticking = false;
         AppContext.cancel(tick);
+    }
+
+    private void notifyCountdownChanged()
+    {
+        for(int i = 0; i < getItemCount(); i++)
+        {
+            notifyItemChanged(i, PAYLOAD_COUNTDOWN);
+        }
     }
 
     /**

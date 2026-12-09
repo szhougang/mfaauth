@@ -110,7 +110,7 @@ public class MainActivity extends AppCompatActivity
     private void applyTokens()
     {
         List<MfaToken> tokens = mfaTokenService.getAllTokens();
-        adapter.setTokens(tokens);
+        adapter.submitList(tokens);
 
         if(tokens.isEmpty())
         {
