@@ -1,27 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.MFAAuth" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Primary colors -->
+        <!-- ==================== 主题色系统 ==================== -->
+
+        <!-- colorPrimary 主色：应用最核心的品牌色，用于 Toolbar、按钮、选中状态、进度条等主要 UI 元素 -->
         <item name="colorPrimary">@color/primary</item>
+
+        <!-- colorPrimaryVariant 主色变体：主色的深色版本，用于状态栏、主色的阴影或按压态，营造层次感 -->
         <item name="colorPrimaryVariant">@color/primary_dark</item>
+
+        <!-- colorOnPrimary 主色之上的内容色：显示在主色背景上的文字/图标颜色，通常用白色保证对比度 -->
         <item name="colorOnPrimary">@color/white</item>
+
+        <!-- colorSecondary 次色：辅助品牌色，用于 FloatingActionButton、开关、滑块、选中高亮等强调元素 -->
         <item name="colorSecondary">@color/primary</item>
+
+        <!-- colorSecondaryVariant 次色变体：次色的深色版本，用于次色的按压态或阴影 -->
         <item name="colorSecondaryVariant">@color/accent</item>
+
+        <!-- colorOnSecondary 次色之上的内容色：显示在次色背景上的文字/图标颜色，通常用白色 -->
         <item name="colorOnSecondary">@color/white</item>
 
-        <!-- Status bar -->
+        <!-- 给 ActionBar 指定深色主题（没效果） -->
+        <item name="actionBarTheme">@style/Theme.MFAAuth.ActionBarTheme</item>
+
+        <!-- ==================== 状态栏 ==================== -->
+
+        <!-- android:statusBarColor 状态栏背景色：设置手机顶部状态栏的颜色，这里用主色的深色版本 -->
         <item name="android:statusBarColor">@color/primary</item>
+
+        <!-- android:windowLightStatusBar 状态栏图标是否为浅色：true = 状态栏背景是浅色，图标、文字等自动变深色（黑色），保证可读性；false = 状态栏背景是深色，图标、文字等保持浅色（白色） -->
         <item name="android:windowLightStatusBar">false</item>
 
-        <!-- Window background -->
+        <!-- ==================== 窗口背景 ==================== -->
+
+        <!-- android:windowBackground 窗口背景色：整个应用窗口的默认背景，页面没有单独设置背景时显示这个颜色 -->
         <item name="android:windowBackground">@color/background</item>
     </style>
 
     <!-- 启动页专用主题：白色 windowBackground 保证冷启动第一帧无闪烁 -->
     <style name="Theme.MFAAuth.Splash" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- 隐藏标题栏 -->
         <item name="android:windowNoTitle">true</item>
+
+        <!-- 窗口背景白色 -->
         <item name="android:windowBackground">@color/white</item>
+
+        <!-- 状态栏背景白色 -->
         <item name="android:statusBarColor">@color/white</item>
+
+        <!-- 状态栏图标深色（白色背景时） -->
         <item name="android:windowLightStatusBar">true</item>
     </style>
 

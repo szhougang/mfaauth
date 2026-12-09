@@ -114,11 +114,13 @@ public class MainActivity extends AppCompatActivity
 
         if(tokens.isEmpty())
         {
+            adapter.stopUpdating();                    // 没有令牌 → 停掉每秒一次的空跑
             binding.tvEmpty.setVisibility(View.VISIBLE);
             binding.recyclerView.setVisibility(View.GONE);
         }
         else
         {
+            adapter.startUpdating();
             binding.tvEmpty.setVisibility(View.GONE);
             binding.recyclerView.setVisibility(View.VISIBLE);
         }

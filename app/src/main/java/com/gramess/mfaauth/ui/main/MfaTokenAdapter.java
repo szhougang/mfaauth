@@ -68,6 +68,11 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
             {
                 return;
             }
+            if(getItemCount() == 0)
+            {                              // 双保险：无令牌时跳过刷新，但保持自调度
+                AppContext.postDelayed(this, TICK_INTERVAL);
+                return;
+            }
             long now = System.currentTimeMillis();
             long stepMillis = TIME_STEP * 1000L;
             // 跨越时间步时刷新验证码，其余情况只刷新倒计时
