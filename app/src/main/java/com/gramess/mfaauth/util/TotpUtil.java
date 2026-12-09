@@ -118,11 +118,11 @@ public class TotpUtil
                         if("secret".equals(key))
                         {
                             // secret 可能经过 URL 编码（如填充符 %3D），先解码
-                            parts[2] = URLDecoder.decode(value, "UTF-8"); // secret
+                            parts[2] = UrlUtil.decode(value); // secret
                         }
                         else if("issuer".equals(key))
                         {
-                            parts[3] = URLDecoder.decode(value, "UTF-8"); // issuer
+                            parts[3] = UrlUtil.decode(value); // issuer
                         }
                     }
                 }
