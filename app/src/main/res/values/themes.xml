@@ -27,7 +27,7 @@
         <!-- ==================== 状态栏 ==================== -->
 
         <!-- android:statusBarColor 状态栏背景色：设置手机顶部状态栏的颜色，这里用主色的深色版本 -->
-        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
 
         <!-- android:windowLightStatusBar 状态栏图标是否为浅色：true = 状态栏背景是浅色，图标、文字等自动变深色（黑色），保证可读性；false = 状态栏背景是深色，图标、文字等保持浅色（白色） -->
         <item name="android:windowLightStatusBar">false</item>

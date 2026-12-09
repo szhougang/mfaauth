@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
+<?xml version="1.0" encoding="utf-8"?><!--
   【编辑令牌页】名称 + 颁发者，保存按钮。
   输入框样式与修改密码页一致（bg_login_input 聚焦下划线）。
 -->
@@ -10,19 +9,28 @@
         android:orientation="vertical"
         android:background="@color/white">
 
-    <!-- 标题栏 -->
-    <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
+    <!-- 贴顶 + 背景 primary：透明状态栏透出它 → 状态栏=primary色 -->
+    <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/toolbar_height"
+            android:layout_height="wrap_content"
             android:background="@color/primary"
-            app:theme="@style/Theme.MFAAuth.ActionBarTheme"
-            app:titleTextAppearance="@style/Theme.MFAAuth.ToolbarTitleText"
-            app:titleTextColor="@color/white"
-            app:navigationIconTint="@color/white"
-            app:navigationIcon="@drawable/ic_arrow_left"
-            app:title="@string/title_edit_token"
-            app:titleCentered="true" />
+            app:layout_constraintTop_toTopOf="parent">
+
+        <!-- 标题栏 -->
+        <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/toolbar_height"
+                android:background="@color/primary"
+                app:theme="@style/Theme.MFAAuth.ActionBarTheme"
+                app:titleTextAppearance="@style/Theme.MFAAuth.ToolbarTitleText"
+                app:titleTextColor="@color/white"
+                app:navigationIconTint="@color/white"
+                app:navigationIcon="@drawable/ic_arrow_left"
+                app:title="@string/title_edit_token"
+                app:titleCentered="true" />
+    </com.google.android.material.appbar.AppBarLayout>
 
     <!-- 名称标题 -->
     <TextView

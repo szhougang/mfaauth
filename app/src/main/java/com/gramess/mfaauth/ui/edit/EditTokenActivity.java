@@ -14,6 +14,7 @@ import com.gramess.mfaauth.R;
 import com.gramess.mfaauth.databinding.ActivityEditTokenBinding;
 import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.service.MfaTokenService;
+import com.gramess.mfaauth.ui.base.BaseActivity;
 import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.widget.Toast;
 
@@ -23,7 +24,7 @@ import com.gramess.mfaauth.widget.Toast;
  * 通过 Intent extra 传入令牌 id，异步加载后回填表单；
  * 保存后直接 update（Room），主页面 onResume 时会重新加载列表。
  */
-public class EditTokenActivity extends AppCompatActivity
+public class EditTokenActivity extends BaseActivity
 {
     public final static String EXTRA_TOKEN_ID = "extra_token_id";
 
@@ -41,9 +42,12 @@ public class EditTokenActivity extends AppCompatActivity
         binding = ActivityEditTokenBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        mfaTokenService = new ViewModelProvider(this).get(MfaTokenService.class);
-
+        setSupportActionBar(binding.toolbar);
         binding.toolbar.setNavigationOnClickListener(v -> finish());
+
+        applyPrimaryStatusBar(binding.appBar, binding.toolbar);
+
+        mfaTokenService = new ViewModelProvider(this).get(MfaTokenService.class);
 
         int id = getIntent().getIntExtra(EXTRA_TOKEN_ID, -1);
         if(id <= 0)

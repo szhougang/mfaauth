@@ -27,6 +27,7 @@ import com.gramess.mfaauth.R;
 import com.gramess.mfaauth.databinding.ActivityMainBinding;
 import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.service.MfaTokenService;
+import com.gramess.mfaauth.ui.base.BaseActivity;
 import com.gramess.mfaauth.ui.edit.EditTokenActivity;
 import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.util.AvatarColors;
@@ -39,7 +40,7 @@ import com.journeyapps.barcodescanner.ScanOptions;
 
 import java.util.List;
 
-public class MainActivity extends AppCompatActivity
+public class MainActivity extends BaseActivity
 {
     /** 「再按一次退出」的时间窗口（毫秒）：与 Toast.LENGTH_SHORT 的显示时长对齐，约 2 秒 */
     private final static long EXIT_INTERVAL_MILLIS = 2000L;
@@ -69,6 +70,8 @@ public class MainActivity extends AppCompatActivity
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        applyPrimaryStatusBar(binding.appBar, binding.toolbar);
 
         setupRecyclerView();
         setupViewModel();
