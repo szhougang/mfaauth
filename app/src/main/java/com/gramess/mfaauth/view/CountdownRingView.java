@@ -37,7 +37,7 @@ public class CountdownRingView extends View
     {
         super(context, attrs, defStyleAttr);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.BUTT);
+        paint.setStrokeCap(Paint.Cap.ROUND);      // 圆角端点
         paint.setStrokeWidth(dp(1.5f));
     }
 
@@ -56,7 +56,8 @@ public class CountdownRingView extends View
         super.onDraw(canvas);
 
         float stroke = paint.getStrokeWidth();
-        float inset = stroke / 2f + dp(0.5f);
+        // 圆头端点会沿弧方向向外延伸半个描边宽度，inset 按整条描边留边，避免 12 点方向的圆头被裁掉
+        float inset = stroke + dp(0.5f);
         oval.set(inset, inset, getWidth() - inset, getHeight() - inset);
 
         paint.setColor(ContextCompat.getColor(getContext(), R.color.ring_track));
