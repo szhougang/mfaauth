@@ -2,7 +2,6 @@ package com.gramess.mfaauth.util;
 
 import com.gramess.mfaauth.crypto.Base32;
 
-import java.net.URLDecoder;
 import java.util.Locale;
 
 import javax.crypto.Mac;
@@ -10,8 +9,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 public class TotpUtil
 {
-    private static final int TIME_STEP = 30; // seconds
-    private static final int CODE_DIGITS = 6;
+    private final static int TIME_STEP = 30; // seconds
 
     /**
      * 根据密钥生成六位数的验证码

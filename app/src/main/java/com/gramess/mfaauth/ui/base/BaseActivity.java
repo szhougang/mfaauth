@@ -2,8 +2,8 @@ package com.gramess.mfaauth.ui.base;
 
 import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
 
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,14 +12,17 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
+import com.gramess.mfaauth.util.Logger;
+
 public abstract class BaseActivity extends AppCompatActivity
 {
+    private final static String TAG = "Base";
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState)
     {
-        androidx.activity.EdgeToEdge.enable(this);
+        EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
-        getWindow().setBackgroundDrawable(null);
     }
 
     /**
@@ -34,6 +37,9 @@ public abstract class BaseActivity extends AppCompatActivity
             Insets b = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             Insets c = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
             int top = Math.max(b.top, c.top);
+
+            Logger.info(TAG, "appBar b.top:{} c.top:{} top:{}", b.top, c.top, top);
+
             // 用 paddingTop 让背景延伸，内容不被压（AppBarLayout 背景会填满 padding 区）
             v.setPadding(0, top, 0, 0);
             return insets; // 继续传给 Toolbar
@@ -45,6 +51,9 @@ public abstract class BaseActivity extends AppCompatActivity
             Insets c = insets.getInsets(WindowInsetsCompat.Type.displayCutout());
             int start = Math.max(b.left, c.left);
             int end = Math.max(b.right, c.right);
+
+            Logger.info(TAG, "toolbar b.left:{}, c.left:{} b.right:{}, c.right:{} start:{} end:{}", b.left, c.left, b.right, c.right, start, end);
+
             v.setPadding(start, 0, end, 0);
             return WindowInsetsCompat.CONSUMED;
         });

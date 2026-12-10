@@ -8,7 +8,7 @@ import java.util.Arrays;
  */
 public final class Base32
 {
-    private static final String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    private final static String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 
     private Base32()
     {

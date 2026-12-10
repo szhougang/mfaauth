@@ -9,5 +9,6 @@ build/
 
 # IDE
 .idea/
+.vscode/
 *.iml
 .gradle/
