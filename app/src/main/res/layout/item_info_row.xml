@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  【关于页的信息行】—— 左标签右值的一行（如"包名 | com.gramess.xxx"）。
+  在 activity_about.xml 里被 <include> 复用了 8 次（应用名/包名/版本/设备 ID 等）。
+
+  include 复用要点：
+    1. 相同结构的重复布局抽成独立文件，改一处全部生效；
+    2. include 时要给 android:id，代码里才能区分每一行；
+    3. 标签和值都没写死 text，由 AboutActivity 的 fillRow() 动态填入。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="@dimen/item_row_padding">
+
+    <!-- 左侧标签：weight=1 占满剩余宽度，把值"挤"到最右边 -->
+    <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="15sp"
+            android:textColor="@color/text_secondary"
+            tools:text="左侧" />
+
+    <!-- 右侧值：加粗显示；marginStart 与标签拉开 12dp 间距 -->
+    <TextView
+            android:id="@+id/tv_value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:gravity="end"
+            android:textSize="15sp"
+            android:maxLines="1"
+            android:ellipsize="start"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            tools:text="右侧" />
+</LinearLayout>

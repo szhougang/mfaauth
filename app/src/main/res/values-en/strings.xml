@@ -11,9 +11,8 @@
     <string name="action_confirm">OK</string>
 
     <!-- ==================== Token list ==================== -->
-    <string name="tokens">Tokens</string>
+    <string name="title_tokens">Tokens</string>
     <string name="no_tokens">No MFA tokens yet\nTap the button at bottom right to scan and add</string>
-    <string name="empty_tokens">No data</string>
     <string name="token_added">Token added</string>
 
     <!-- ==================== Scan ==================== -->
@@ -42,4 +41,27 @@
     <string name="msg_name_empty">Name cannot be empty</string>
     <string name="msg_edit_success">Saved</string>
 
+    <!-- ==================== About ==================== -->
+    <string name="title_about">About</string>
+    <!-- About section headers -->
+    <string name="header_app_info">App Info</string>
+    <string name="header_system_info">System Info</string>
+    <string name="header_device_info">Device Info</string>
+    <string name="header_build_info">Build Info</string>
+
+    <!-- About fields -->
+    <string name="label_app_name">App Name</string>
+    <string name="label_package">Package Name</string>
+    <string name="label_version_name">Version Name</string>
+    <string name="label_version_code">Version Code</string>
+    <string name="label_min_sdk">Minimum OS</string>
+    <string name="label_target_sdk">Target OS</string>
+    <string name="label_system_sdk">System Version</string>
+    <string name="label_manufacturer">Manufacturer</string>
+    <string name="label_device_brand">Device Brand</string>
+    <string name="label_model">Device Model</string>
+    <string name="label_cpu_abi">CPU ABI</string>
+    <string name="label_build_with">Build Tool</string>
+    <string name="label_build_type">Build Type</string>
+    <string name="label_build_time">Build Time</string>
 </resources>

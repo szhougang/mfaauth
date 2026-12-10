@@ -16,7 +16,6 @@ import androidx.activity.OnBackPressedDispatcher;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.ItemTouchHelper;
@@ -27,6 +26,7 @@ import com.gramess.mfaauth.R;
 import com.gramess.mfaauth.databinding.ActivityMainBinding;
 import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.service.MfaTokenService;
+import com.gramess.mfaauth.ui.about.AboutActivity;
 import com.gramess.mfaauth.ui.base.BaseActivity;
 import com.gramess.mfaauth.ui.edit.EditTokenActivity;
 import com.gramess.mfaauth.util.AppContext;
@@ -168,6 +168,11 @@ public class MainActivity extends BaseActivity
             {
                 cameraPermissionLauncher.launch(Manifest.permission.CAMERA);
             }
+        });
+
+        binding.fabScan.setOnLongClickListener(v -> {
+            startActivity(new Intent(this, AboutActivity.class));
+            return true;
         });
     }
 

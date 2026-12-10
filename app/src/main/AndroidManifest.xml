@@ -27,24 +27,29 @@
             </intent-filter>
         </activity>
 
-        <!-- Edit Token Activity -->
-        <activity
-                android:name=".ui.edit.EditTokenActivity"
-                android:exported="false"
-                android:screenOrientation="portrait"
-                android:label="@string/title_edit_token" />
-
         <!-- Main Activity -->
         <activity
                 android:name=".ui.main.MainActivity"
                 android:exported="false"
-                android:screenOrientation="portrait" />
+                android:label="@string/title_tokens" />
+
+        <!-- Edit Token Activity -->
+        <activity
+                android:name=".ui.edit.EditTokenActivity"
+                android:exported="false"
+                android:label="@string/title_edit_token" />
+
+        <!-- About Activity -->
+        <activity
+                android:name=".ui.about.AboutActivity"
+                android:exported="false"
+                android:label="@string/title_about" />
 
         <!-- ZXing CaptureActivity -->
         <activity
                 android:name="com.journeyapps.barcodescanner.CaptureActivity"
                 android:screenOrientation="fullSensor"
-                tools:replace="screenOrientation" />
+                tools:replace="android:screenOrientation" />
 
     </application>
 

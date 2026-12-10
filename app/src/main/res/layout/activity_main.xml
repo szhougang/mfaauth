@@ -18,13 +18,12 @@
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/toolbar_height"
-                app:theme="@style/Theme.MFAAuth.ActionBarTheme"
                 app:titleTextAppearance="@style/Theme.MFAAuth.ToolbarTitleText"
                 app:titleTextColor="@color/white"
                 app:subtitleTextColor="@color/white"
                 app:navigationIconTint="@color/white"
                 app:contentInsetStartWithNavigation="0dp"
-                app:title="@string/tokens"
+                app:title="@string/title_tokens"
                 app:titleCentered="true"
                 app:subtitleCentered="true" />
     </com.google.android.material.appbar.AppBarLayout>

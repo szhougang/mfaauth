@@ -2,15 +2,12 @@
 <resources>
     <!-- Primary colors -->
     <color name="primary">#1565C0</color>
-    <color name="primary_dark">#0D47A1</color>
-    <color name="primary_light">#5E92F3</color>
 
     <!-- Accent color -->
     <color name="accent">#00BFA5</color>
 
     <!-- Basic colors -->
     <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
     <color name="background">#F5F7FA</color>
 
     <!-- Text colors -->

@@ -23,7 +23,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/toolbar_height"
                 android:background="@color/primary"
-                app:theme="@style/Theme.MFAAuth.ActionBarTheme"
                 app:titleTextAppearance="@style/Theme.MFAAuth.ToolbarTitleText"
                 app:titleTextColor="@color/white"
                 app:navigationIconTint="@color/white"

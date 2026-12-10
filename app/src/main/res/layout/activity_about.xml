@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background">
+
+    <!-- 贴顶 + 背景 primary：透明状态栏透出它 → 状态栏=primary色 -->
+    <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/primary"
+            app:layout_constraintTop_toTopOf="parent">
+
+        <!-- 标题栏 -->
+        <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/toolbar_height"
+                android:background="@color/primary"
+                app:titleTextAppearance="@style/Theme.MFAAuth.ToolbarTitleText"
+                app:titleTextColor="@color/white"
+                app:navigationIconTint="@color/white"
+                app:navigationIcon="@drawable/ic_arrow_left"
+                app:title="@string/title_about"
+                app:titleCentered="true" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!--
+      用 LinearLayout（vertical）+ LinearLayout的fillViewport=true：
+      当内容不足一屏时，ScrollView 会把子 View 撑满整屏，
+      下面的 Space 就能吃掉剩余空间，把版权推到底部。
+    -->
+    <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:fillViewport="true"
+            app:layout_constraintTop_toBottomOf="@id/app_bar"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/white_space">
+
+            <!-- ==================== 分组一：应用信息 ==================== -->
+            <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:strokeColor="@color/divider"
+                    android:layout_marginBottom="@dimen/white_space">
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                    <include
+                            android:id="@+id/header_app"
+                            layout="@layout/item_info_header" />
+
+                    <include
+                            android:id="@+id/row_app_name"
+                            layout="@layout/item_info_row" />
+
+                    <include layout="@layout/item_divider" />
+
+                    <include
+                            android:id="@+id/row_package"
+                            layout="@layout/item_info_row" />
+
+                    <include layout="@layout/item_divider" />
+
+                    <include
+                            android:id="@+id/row_version_name"
+                            layout="@layout/item_info_row" />
+
+                    <include layout="@layout/item_divider" />
+
+                    <include
+                            android:id="@+id/row_version_code"
+                            layout="@layout/item_info_row" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ==================== 分组二：系统信息 ==================== -->
+            <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:strokeColor="@color/divider"
+                    android:layout_marginBottom="@dimen/white_space">
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                    <include
+                            android:id="@+id/header_system"
+                            layout="@layout/item_info_header" />
+
+                    <include
+                            android:id="@+id/row_min_sdk"
+                            layout="@layout/item_info_row" />
+
+                    <include layout="@layout/item_divider" />
+
+                    <include
+                            android:id="@+id/row_target_sdk"
+                            layout="@layout/item_info_row" />
+
+                    <include layout="@layout/item_divider" />
+
+                    <include
+                            android:id="@+id/row_system_sdk"
+                            layout="@layout/item_info_row" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ==================== 分组三：设备信息 ==================== -->
+            <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:strokeColor="@color/divider"
+                    android:layout_marginBottom="@dimen/white_space">
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                    <include
+                            android:id="@+id/header_device"
+                            layout="@layout/item_info_header" />
+
+                    <include
+                            android:id="@+id/row_manufacturer"
+                            layout="@layout/item_info_row" />
+
+                    <include layout="@layout/item_divider" />
+
+                    <!-- 品牌 -->
+                    <include
+                            android:id="@+id/row_device_brand"
+                            layout="@layout/item_info_row" />
+
+                    <include layout="@layout/item_divider" />
+
+                    <include
+                            android:id="@+id/row_model"
+                            layout="@layout/item_info_row" />
+
+                    <include layout="@layout/item_divider" />
+
+                    <include
+                            android:id="@+id/row_cpu_abi"
+                            layout="@layout/item_info_row" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ==================== 分组五：构建信息 ==================== -->
+            <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="@dimen/card_corner_radius"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:strokeColor="@color/divider"
+                    android:layout_marginBottom="@dimen/white_space">
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                    <include
+                            android:id="@+id/header_build"
+                            layout="@layout/item_info_header" />
+
+                    <!-- 构建工具 -->
+                    <include
+                            android:id="@+id/row_build_with"
+                            layout="@layout/item_info_row" />
+
+                    <include layout="@layout/item_divider" />
+
+                    <!-- 构建类型 -->
+                    <include
+                            android:id="@+id/row_build_type"
+                            layout="@layout/item_info_row" />
+
+                    <include layout="@layout/item_divider" />
+
+                    <!-- 构建时间 -->
+                    <include
+                            android:id="@+id/row_build_time"
+                            layout="@layout/item_info_row" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 弹簧：吃掉卡片下方的剩余空间，把版权挤到底部 -->
+            <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+            <!-- 版权：水平居中，贴底部（离底 15dp） -->
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="@dimen/white_space"
+                    android:text="@string/copyright"
+                    android:textSize="13sp"
+                    android:textColor="@color/text_secondary" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

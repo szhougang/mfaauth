@@ -4,6 +4,7 @@ import android.app.Application;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.Resources;
 import android.os.Handler;
 import android.os.Looper;
@@ -158,6 +159,20 @@ public final class AppContext
     public static String getString(@StringRes int resId, Object... formatArgs)
     {
         return getContext().getString(resId, formatArgs);
+    }
+
+    /**
+     * 用 Application Context 启动一个 Activity。
+     * <p>
+     * 【为什么必须加 FLAG_ACTIVITY_NEW_TASK？】
+     * 系统要求"从 Activity 以外的 Context 启动新页面"时，必须新建一个任务栈，
+     * 否则会抛 AndroidRuntimeException: Calling startActivity() from outside of an Activity context
+     * requires the FLAG_ACTIVITY_NEW_TASK flag.
+     */
+    public static void startActivity(@NonNull Intent intent)
+    {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        getContext().startActivity(intent);
     }
 
     /**

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  【信息行分组标题】—— 关于页信息卡片里每组前面的小标题。
+  和 item_info_row.xml 平级，但样式不同：
+    · 字小、颜色淡，作为"组标签"
+    · 左侧有 4dp 的主色竖条，视觉上区分分组
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="@dimen/white_space">
+
+    <!-- 左侧主色竖条：4dp 宽，作为分组标识 -->
+    <View
+            android:layout_width="3dp"
+            android:layout_height="15sp"
+            android:layout_marginEnd="4dp"
+            android:background="@color/primary" />
+
+    <!-- 分组标题文字 -->
+    <TextView
+            android:id="@+id/tv_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            tools:text="应用信息" />
+</LinearLayout>

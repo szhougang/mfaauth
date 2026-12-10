@@ -1,104 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- 主应用主题，所有 Activity 默认使用 -->
     <style name="Theme.MFAAuth" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- ==================== 主题色系统 ==================== -->
-
-        <!-- colorPrimary 主色：应用最核心的品牌色，用于 Toolbar、按钮、选中状态、进度条等主要 UI 元素 -->
-        <item name="colorPrimary">@color/primary</item>
-
-        <!-- colorPrimaryVariant 主色变体：主色的深色版本，用于状态栏、主色的阴影或按压态，营造层次感 -->
-        <item name="colorPrimaryVariant">@color/primary_dark</item>
-
-        <!-- colorOnPrimary 主色之上的内容色：显示在主色背景上的文字/图标颜色，通常用白色保证对比度 -->
-        <item name="colorOnPrimary">@color/white</item>
-
-        <!-- colorSecondary 次色：辅助品牌色，用于 FloatingActionButton、开关、滑块、选中高亮等强调元素 -->
-        <item name="colorSecondary">@color/primary</item>
-
-        <!-- colorSecondaryVariant 次色变体：次色的深色版本，用于次色的按压态或阴影 -->
-        <item name="colorSecondaryVariant">@color/accent</item>
-
-        <!-- colorOnSecondary 次色之上的内容色：显示在次色背景上的文字/图标颜色，通常用白色 -->
-        <item name="colorOnSecondary">@color/white</item>
-
-        <!-- 给 ActionBar 指定深色主题（没效果） -->
-        <item name="actionBarTheme">@style/Theme.MFAAuth.ActionBarTheme</item>
-
-        <!-- ==================== 状态栏 ==================== -->
-
-        <!-- android:statusBarColor 状态栏背景色：设置手机顶部状态栏的颜色，这里用主色的深色版本 -->
-        <item name="android:statusBarColor">@android:color/transparent</item>
-
-        <!-- android:windowLightStatusBar 状态栏图标是否为浅色：true = 状态栏背景是浅色，图标、文字等自动变深色（黑色），保证可读性；false = 状态栏背景是深色，图标、文字等保持浅色（白色） -->
-        <item name="android:windowLightStatusBar">false</item>
-
-        <!-- ==================== 窗口背景 ==================== -->
-
-        <!-- android:windowBackground 窗口背景色：整个应用窗口的默认背景，页面没有单独设置背景时显示这个颜色 -->
-        <item name="android:windowBackground">@color/background</item>
+        <item name="colorPrimary">@color/primary</item> <!-- 主品牌色，Button/FAB/选中态等 -->
+        <item name="colorPrimaryVariant">@color/primary</item> <!-- 主色变体，控件按压态读取 -->
+        <item name="colorOnPrimary">@color/white</item> <!-- 主色背景上的文字/图标颜色 -->
+        <item name="colorSecondary">@color/primary</item> <!-- 次品牌色，FAB/开关等强调元素 -->
+        <item name="colorSecondaryVariant">@color/accent</item> <!-- 次色变体，按压态/深色变体 -->
+        <item name="colorOnSecondary">@color/white</item> <!-- 次色背景上的文字/图标颜色 -->
+        <item name="android:statusBarColor">@android:color/transparent</item> <!-- 状态栏透明，透出 AppBarLayout 的 primary 背景 -->
+        <item name="android:windowLightStatusBar">false</item> <!-- false=深色底白图标，true=浅色底深图标 -->
+        <item name="android:windowBackground">@color/background</item> <!-- 窗口默认背景，冷启动第一帧显示 -->
     </style>
 
-    <!-- 启动页专用主题：白色 windowBackground 保证冷启动第一帧无闪烁 -->
+    <!-- 启动页专用主题，冷启动阶段立即生效避免闪烁 -->
     <style name="Theme.MFAAuth.Splash" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- 隐藏标题栏 -->
-        <item name="android:windowNoTitle">true</item>
-
-        <!-- 窗口背景白色 -->
-        <item name="android:windowBackground">@color/white</item>
-
-        <!-- 状态栏背景白色 -->
-        <item name="android:statusBarColor">@color/white</item>
-
-        <!-- 状态栏图标深色（白色背景时） -->
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowNoTitle">true</item> <!-- 隐藏标题栏 -->
+        <item name="android:windowBackground">@color/white</item> <!-- 启动页白底 -->
+        <item name="android:statusBarColor">@color/white</item> <!-- 启动页状态栏白底（未调 EdgeToEdge 时有效） -->
+        <item name="android:windowLightStatusBar">true</item> <!-- 白底状态栏用深色图标 -->
     </style>
 
-    <!--
-      用来控制 ActionBar/MaterialToolbar 上图标和文字的颜色
-     -->
-    <style name="Theme.MFAAuth.ActionBarTheme" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar">
-        <!-- 控制 Toolbar 上图标和文字的颜色（包括三个点、返回箭头、标题）（没效果） -->
-        <!-- <item name="colorOnSurface">@color/white</item> -->
-
-        <!-- 溢出菜单图标（三个点）颜色 -->
-        <item name="colorControlNormal">@color/white</item>
-
-        <!-- 溢出菜单图标（三个点）内标题文字颜色 -->
-        <item name="android:textColorPrimary">@color/text_primary</item>
-
-        <!-- 菜单项文字颜色（弹出菜单） -->
-        <item name="android:textColorSecondary">@color/text_secondary</item>
-    </style>
-
-    <!--
-      用来控制MaterialToolbar上的标题文字
-     -->
+    <!-- Toolbar 标题文字样式，通过 app:titleTextAppearance 引用 -->
     <style name="Theme.MFAAuth.ToolbarTitleText" parent="TextAppearance.MaterialComponents.Headline6">
-        <!-- 字号 -->
-        <item name="android:textSize">@dimen/toolbar_title_size</item>
-
-        <!-- 加粗（可选） -->
-        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">@dimen/toolbar_title_size</item> <!-- 标题字号 -->
+        <item name="android:textStyle">normal</item> <!-- 字重，normal/bold/italic -->
     </style>
 
-    <!--
-      【居中 Toast 弹窗专用主题】（仿微信小程序 showToast）
-      与上面 LoadingDialog 的区别：
-        backgroundDimAmount  0   → Toast 不需要把背景变暗（Toast 是轻提示，不是模态）
-        windowAnimationStyle @null → 系统动画关掉，淡入淡出由 Toast 代码控制
-      其余相同：透明背景、无标题、非浮动（配合代码把窗口设为"不拦截触摸"）。
-    -->
+    <!-- 居中 Toast 弹窗主题，Dialog 构造时传入，透明/非浮动/无暗化/无动画 -->
     <style name="Theme.MFAAuth.ToastDialog" parent="Theme.MaterialComponents.Dialog">
-        <!-- 让 Dialog 的背景完全透明，这样才能透出我们自己画的半透明黑底 -->
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <!-- 去除标题栏 -->
-        <item name="android:windowNoTitle">true</item>
-        <!-- 悬浮窗模式 -->
-        <item name="android:windowIsFloating">false</item>
-        <item name="android:backgroundDimAmount">0</item>
-        <!-- 去掉进出场动画（我们用代码做了淡入淡出） -->
-        <item name="android:windowAnimationStyle">@null</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item> <!-- 窗口背景透明，透出自定义黑底 -->
+        <item name="android:windowNoTitle">true</item> <!-- 去除 Dialog 标题栏 -->
+        <item name="android:windowIsFloating">false</item> <!-- 非浮动，全屏覆盖 -->
+        <item name="android:backgroundDimAmount">0</item> <!-- 背景不暗化，轻提示不需要遮暗 -->
+        <item name="android:windowAnimationStyle">@null</item> <!-- 去掉系统动画，由代码控制淡入淡出 -->
     </style>
 </resources>

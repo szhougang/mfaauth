@@ -4,8 +4,10 @@
     <dimen name="toolbar_height">36dp</dimen>
     <dimen name="toolbar_title_size">16sp</dimen>
 
-    <!-- MaterialCardView -->
+    <!-- ==================== MaterialCardView ==================== -->
     <dimen name="card_corner_radius">4dp</dimen>
+    <dimen name="item_row_padding">12dp</dimen>
+    <dimen name="divider_height">0.5dp</dimen>
 
     <!-- General -->
     <dimen name="white_space">10dp</dimen>

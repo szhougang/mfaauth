@@ -11,9 +11,8 @@
     <string name="action_confirm">确定</string>
 
     <!-- ==================== 令牌列表 ==================== -->
-    <string name="tokens">令牌</string>
+    <string name="title_tokens">令牌</string>
     <string name="no_tokens">暂无MFA令牌\n点击右下角按钮扫描添加</string>
-    <string name="empty_tokens">暂无数据</string>
     <string name="token_added">令牌已添加</string>
 
     <!-- ==================== 扫描 ==================== -->
@@ -42,4 +41,27 @@
     <string name="msg_name_empty">名称不能为空</string>
     <string name="msg_edit_success">保存成功</string>
 
+    <!-- ==================== 关于 ==================== -->
+    <string name="title_about">关于</string>
+    <!-- 关于页分组 -->
+    <string name="header_app_info">应用信息</string>
+    <string name="header_system_info">系统信息</string>
+    <string name="header_device_info">设备信息</string>
+    <string name="header_build_info">构建信息</string>
+
+    <!-- 关于页字段 -->
+    <string name="label_app_name">应用名称</string>
+    <string name="label_package">包名</string>
+    <string name="label_version_name">版本号</string>
+    <string name="label_version_code">版本代码</string>
+    <string name="label_min_sdk">最低系统</string>
+    <string name="label_target_sdk">目标系统</string>
+    <string name="label_system_sdk">系统版本</string>
+    <string name="label_manufacturer">制造商</string>
+    <string name="label_device_brand">设备品牌</string>
+    <string name="label_model">设备型号</string>
+    <string name="label_cpu_abi">CPU 架构</string>
+    <string name="label_build_with">构建工具</string>
+    <string name="label_build_type">构建类型</string>
+    <string name="label_build_time">构建时间</string>
 </resources>
