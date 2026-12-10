@@ -6,7 +6,6 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
@@ -18,7 +17,6 @@ import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.util.ItemDiffer;
 import com.gramess.mfaauth.util.TotpUtil;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>

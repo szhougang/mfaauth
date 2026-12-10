@@ -1,9 +1,7 @@
 package com.gramess.mfaauth.util;
 
 import android.media.AudioAttributes;
-import android.media.AudioManager;
 import android.media.SoundPool;
-import android.os.Build;
 import android.util.SparseIntArray;
 
 /**
@@ -72,22 +70,16 @@ public final class SoundPlayer
             return;
         }
 
-        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-        {
-            AudioAttributes attrs = new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)              // 改用媒体音量，兼容性更好
-                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                    .build();
+        // minSdk 36 ≥ 21：直接用 SoundPool.Builder
+        AudioAttributes attrs = new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)              // 改用媒体音量，兼容性更好
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                .build();
 
-            soundPool = new SoundPool.Builder()
-                    .setMaxStreams(5)
-                    .setAudioAttributes(attrs)
-                    .build();
-        }
-        else
-        {
-            soundPool = new SoundPool(5, AudioManager.STREAM_MUSIC, 0);
-        }
+        soundPool = new SoundPool.Builder()
+                .setMaxStreams(5)
+                .setAudioAttributes(attrs)
+                .build();
 
         // 全局只设一次监听器：任何音效加载完成后，立即播放它
         if(!listenerSet)

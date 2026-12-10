@@ -1,7 +1,5 @@
 package com.gramess.mfaauth.util;
 
-import android.os.Build;
-
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -25,7 +23,8 @@ public final class UrlUtil
     {
         try
         {
-            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ? URLEncoder.encode(url, StandardCharsets.UTF_8) : URLEncoder.encode(url, "utf-8");
+            // minSdk 36 ≥ 33：直接用 Charset 重载
+            return URLEncoder.encode(url, StandardCharsets.UTF_8);
         }
         catch(Exception ignored)
         {
@@ -43,7 +42,7 @@ public final class UrlUtil
     {
         try
         {
-            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ? URLDecoder.decode(url, StandardCharsets.UTF_8) : URLDecoder.decode(url, "utf-8");
+            return URLDecoder.decode(url, StandardCharsets.UTF_8);
         }
         catch(Exception ignored)
         {
