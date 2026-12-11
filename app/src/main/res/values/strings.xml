@@ -37,6 +37,7 @@
     <string name="label_name">名称</string>
     <string name="label_account">账户</string>
     <string name="label_issuer">颁发者</string>
+    <string name="label_sort">排序（越小越靠前）</string>
     <string name="action_save">保存</string>
     <string name="msg_name_empty">名称不能为空</string>
     <string name="msg_edit_success">保存成功</string>

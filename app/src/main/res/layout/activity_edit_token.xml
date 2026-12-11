@@ -106,6 +106,31 @@
             android:textColor="@color/text_primary"
             android:textSize="@dimen/input_text_size" />
 
+    <!-- 排序标题 -->
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/input_margin_horizontal"
+            android:layout_marginTop="@dimen/input_margin_top"
+            android:text="@string/label_sort"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+    <!-- 排序值（越小越靠前） -->
+    <EditText
+            android:id="@+id/et_sort"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/input_height"
+            android:layout_marginHorizontal="@dimen/input_margin_horizontal"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_login_input"
+            android:importantForAutofill="no"
+            android:inputType="numberSigned"
+            android:maxLines="1"
+            android:paddingHorizontal="@dimen/input_padding"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/input_text_size" />
+
     <!-- 保存按钮 -->
     <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_save"

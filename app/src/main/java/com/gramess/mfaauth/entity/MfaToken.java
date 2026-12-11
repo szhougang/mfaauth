@@ -25,6 +25,10 @@ public class MfaToken
     @ColumnInfo(name = "avatar_color")
     private int avatarColor = 0;
 
+    /** 排序值：列表按 sort asc, id desc 排序，默认 100 */
+    @ColumnInfo(name = "sort")
+    private int sort = 100;
+
     @ColumnInfo(name = "created_at")
     private long createdAt;
 
@@ -90,6 +94,24 @@ public class MfaToken
         this.issuer = issuer;
     }
 
+    public int getAvatarColor()
+    {
+        return avatarColor;
+    }
+    public void setAvatarColor(int avatarColor)
+    {
+        this.avatarColor = avatarColor;
+    }
+
+    public int getSort()
+    {
+        return sort;
+    }
+    public void setSort(int sort)
+    {
+        this.sort = sort;
+    }
+
     public long getCreatedAt()
     {
         return createdAt;
@@ -108,15 +130,6 @@ public class MfaToken
         this.updatedAt = updatedAt;
     }
 
-    public int getAvatarColor()
-    {
-        return avatarColor;
-    }
-    public void setAvatarColor(int avatarColor)
-    {
-        this.avatarColor = avatarColor;
-    }
-
     @Override
     public String toString()
     {
@@ -126,9 +139,10 @@ public class MfaToken
                 ", account='" + account + '\'' +
                 ", secret='" + secret + '\'' +
                 ", issuer='" + issuer + '\'' +
+                ", avatarColor=" + avatarColor +
+                ", sort=" + sort +
                 ", createdAt=" + createdAt +
                 ", updatedAt=" + updatedAt +
-                ", avatarColor=" + avatarColor +
                 '}';
     }
 }

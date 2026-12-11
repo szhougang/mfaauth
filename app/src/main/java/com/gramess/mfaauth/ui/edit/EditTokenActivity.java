@@ -73,6 +73,7 @@ public class EditTokenActivity extends BaseActivity
                 binding.etName.setText(t.getName());
                 binding.etAccount.setText(t.getAccount() == null ? "" : t.getAccount());
                 binding.etIssuer.setText(t.getIssuer() == null ? "" : t.getIssuer());
+                binding.etSort.setText(String.valueOf(t.getSort()));
             }
         }));
 
@@ -100,6 +101,17 @@ public class EditTokenActivity extends BaseActivity
         token.setName(name);
         token.setAccount(account.isEmpty() ? null : account);
         token.setIssuer(issuer.isEmpty() ? null : issuer);
+
+        // 排序值：解析失败（空/非法）按默认 100 处理
+        try
+        {
+            token.setSort(Integer.parseInt(getText(binding.etSort)));
+        }
+        catch(NumberFormatException ignored)
+        {
+            token.setSort(100);
+        }
+
         token.setUpdatedAt(System.currentTimeMillis());
         mfaTokenService.update(token);
 
