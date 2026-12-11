@@ -12,6 +12,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
+import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.util.Logger;
 
 public abstract class BaseActivity extends AppCompatActivity
@@ -41,7 +42,7 @@ public abstract class BaseActivity extends AppCompatActivity
             Logger.info(TAG, "appBar b.top:{} c.top:{} top:{}", b.top, c.top, top);
 
             // 用 paddingTop 让背景延伸，内容不被压（AppBarLayout 背景会填满 padding 区）
-            v.setPadding(0, top, 0, 0);
+            v.setPadding(0, top - AppContext.dp2px(6), 0, 0);
             return insets; // 继续传给 Toolbar
         });
 
