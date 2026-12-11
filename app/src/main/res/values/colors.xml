@@ -18,8 +18,10 @@
     <color name="divider">#E0E0E0</color>
 
     <!-- Token list item -->
-    <color name="avatar_bg">#B07A34</color>
     <color name="avatar_text">#FFFFFF</color>
     <color name="ring_track">#22000000</color>
-    <color name="ring_progress">#424242</color>
+
+    <!-- Status colors -->
+    <color name="red">#D32F2F</color>
+    <color name="green">#4CAF50</color>
 </resources>

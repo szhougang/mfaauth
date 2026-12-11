@@ -23,6 +23,9 @@ public class CountdownRingView extends View
 
     private float progress = 1f;
 
+    /** 进度弧颜色；0 表示未设置，走默认 text_primary */
+    private int progressColor = 0;
+
     public CountdownRingView(Context context)
     {
         this(context, null);
@@ -50,6 +53,15 @@ public class CountdownRingView extends View
         invalidate();
     }
 
+    /**
+     * 设置进度弧颜色（如倒计时临近结束变红）；传 0 恢复默认色
+     */
+    public void setProgressColor(int color)
+    {
+        this.progressColor = color;
+        invalidate();
+    }
+
     @Override
     protected void onDraw(@NonNull Canvas canvas)
     {
@@ -65,7 +77,7 @@ public class CountdownRingView extends View
 
         if(progress > 0f)
         {
-            paint.setColor(ContextCompat.getColor(getContext(), R.color.ring_progress));
+            paint.setColor(progressColor != 0 ? progressColor : ContextCompat.getColor(getContext(), R.color.text_primary));
             canvas.drawArc(oval, -90f, 360f * progress, false, paint);
         }
     }

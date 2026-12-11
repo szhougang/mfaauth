@@ -9,6 +9,7 @@ import android.content.res.Resources;
 import android.os.Handler;
 import android.os.Looper;
 
+import androidx.annotation.ColorRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 
@@ -131,6 +132,15 @@ public final class AppContext
 
     // ==================== 常用便捷方法 ====================
     // 下面这些只是"少写一个 getContext()."的糖，按需使用
+
+    /**
+     * 取 colors.xml 里的颜色值（返回 ARGB int，如 0xFF1565C0）
+     */
+    public static int getColor(@ColorRes int resId)
+    {
+        // Context.getColor 需要 API 23+，本项目 minSdk 36，可以直接用
+        return getContext().getColor(resId);
+    }
 
     /**
      * 获取资源对象（字符串、颜色、尺寸等资源都从这里取）

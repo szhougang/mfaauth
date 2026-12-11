@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.gramess.mfaauth.R;
 import com.gramess.mfaauth.databinding.ItemMfaTokenBinding;
 import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.listener.OnClickListener;
@@ -205,12 +206,8 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
 
             // 应用头像底色：随机分配的颜色已持久化到数据库，直接读取
             Drawable avatarBg = binding.tvAvatar.getBackground().mutate();
-            int avatarColor = token.getAvatarColor();
-            if(avatarColor != 0)
-            {
-                avatarBg.setTint(avatarColor);
-                binding.tvAvatar.setBackground(avatarBg);
-            }
+            avatarBg.setTint(token.getAvatarColor());
+            binding.tvAvatar.setBackground(avatarBg);
 
             // Generate and display TOTP code, 3 位一组空格分隔
             String code = TotpUtil.getCode(token.getSecret());
@@ -242,6 +239,12 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
             int remainingSeconds = TotpUtil.getRemainingSeconds();
             binding.tvTimer.setText(String.valueOf(remainingSeconds));
             binding.countdownRing.setProgress(remainingSeconds / (float) TIME_STEP);
+
+            // 剩余 ≤5 秒时验证码与圆环进度都变红
+            int color = AppContext.getColor(remainingSeconds > 5 ? R.color.text_primary : R.color.red);
+            binding.tvCode.setTextColor(color);
+            binding.tvTimer.setTextColor(color);
+            binding.countdownRing.setProgressColor(color);
         }
 
         private String splitCode(String code)
