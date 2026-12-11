@@ -20,12 +20,10 @@
                 android:layout_height="@dimen/toolbar_height"
                 app:titleTextAppearance="@style/Theme.MFAAuth.ToolbarTitleText"
                 app:titleTextColor="@color/white"
-                app:subtitleTextColor="@color/white"
                 app:navigationIconTint="@color/white"
                 app:contentInsetStartWithNavigation="0dp"
-                app:title="@string/title_tokens"
                 app:titleCentered="true"
-                app:subtitleCentered="true" />
+                app:title="@string/title_tokens" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <FrameLayout
