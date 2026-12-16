@@ -240,8 +240,8 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
             binding.tvTimer.setText(String.valueOf(remainingSeconds));
             binding.countdownRing.setProgress(remainingSeconds / (float) TIME_STEP);
 
-            // 剩余 ≤5 秒时验证码与圆环进度都变红
-            int color = AppContext.getColor(remainingSeconds > 5 ? R.color.text_primary : R.color.red);
+            // 剩余 <5 秒时验证码与圆环进度都变红
+            int color = AppContext.getColor(remainingSeconds > 4 ? R.color.text_primary : R.color.red);
             binding.tvCode.setTextColor(color);
             binding.tvTimer.setTextColor(color);
             binding.countdownRing.setProgressColor(color);
