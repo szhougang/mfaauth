@@ -2,7 +2,6 @@ package com.gramess.mfaauth.ui.main;
 
 import android.Manifest;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
@@ -31,6 +30,7 @@ import com.gramess.mfaauth.ui.base.BaseActivity;
 import com.gramess.mfaauth.ui.edit.EditTokenActivity;
 import com.gramess.mfaauth.util.AppContext;
 import com.gramess.mfaauth.util.AvatarColors;
+import com.gramess.mfaauth.util.PermissionUtil;
 import com.gramess.mfaauth.util.SoundPlayer;
 import com.gramess.mfaauth.util.TotpUtil;
 import com.gramess.mfaauth.widget.Dialog;
@@ -160,7 +160,7 @@ public class MainActivity extends BaseActivity
     private void setupFab()
     {
         binding.fabScan.setOnClickListener(v -> {
-            if(ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
+            if(PermissionUtil.hasPermission(Manifest.permission.CAMERA))
             {
                 launchScanner();
             }
