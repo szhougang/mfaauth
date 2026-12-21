@@ -179,7 +179,7 @@ public class MainActivity extends BaseActivity
     private void launchScanner()
     {
         ScanOptions options = new ScanOptions();
-        options.setPrompt(getString(R.string.scan_hint));
+        options.setPrompt(getString(R.string.scan_mfa_hint));
         options.setBeepEnabled(true);
         options.setOrientationLocked(true);
         options.setBarcodeImageEnabled(false);
@@ -207,7 +207,7 @@ public class MainActivity extends BaseActivity
         }
         else
         {
-            Toast.show(R.string.invalid_qr_code);
+            Toast.show(R.string.invalid_mfa_qr_code);
         }
     }
 

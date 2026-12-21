@@ -17,10 +17,10 @@
 
     <!-- ==================== Scan ==================== -->
     <string name="scan_qr_code">Scan QR Code</string>
-    <string name="scan_hint">Place the MFA QR code inside the frame</string>
+    <string name="scan_mfa_hint">Place the MFA QR code inside the frame</string>
     <string name="scan_cancelled">Scanning cancelled</string>
     <string name="camera_permission_denied">Camera permission is required to scan QR codes</string>
-    <string name="invalid_qr_code">Invalid MFA QR code</string>
+    <string name="invalid_mfa_qr_code">Invalid MFA QR code</string>
 
     <!-- ==================== Delete ==================== -->
     <string name="dialog_confirm_delete_token">Delete this token?</string>
@@ -54,7 +54,6 @@
     <string name="label_app_name">App Name</string>
     <string name="label_package">Package Name</string>
     <string name="label_version_name">Version Name</string>
-    <string name="label_version_code">Version Code</string>
     <string name="label_min_sdk">Minimum OS</string>
     <string name="label_target_sdk">Target OS</string>
     <string name="label_system_sdk">System Version</string>
@@ -65,4 +64,22 @@
     <string name="label_build_with">Build Tool</string>
     <string name="label_build_type">Build Type</string>
     <string name="label_build_time">Build Time</string>
+    <string name="dialog_downloading">Downloading</string>
+
+    <!-- 下载失败的具体原因 -->
+    <string name="msg_err_no_network">No network connection. Please check your network and try again.</string>
+    <string name="msg_err_timeout">Connection timed out. Please check your network and try again.</string>
+    <string name="msg_err_host">Unable to reach the server. Please try again later.</string>
+    <string name="msg_err_response">Failed to parse data. Please try again later.</string>
+    <string name="msg_err_unauthorized">Your session has expired. Please log in again.</string>
+    <string name="msg_err_server_format">Server busy (%1$d). Please try again later.</string>
+    <string name="msg_err_storage">Failed to save. Please check your storage space.</string>
+    <string name="msg_err_unknown">Network error. Please try again later.</string>
+    <string name="msg_play_failed_format">Playback failed: %1$s</string>
+    <string name="msg_download_cancelled">Cancelled</string>
+
+    <!-- Download / Update -->
+    <string name="progress_format">%1$d%% (%2$s/%3$s)</string>
+    <string name="progress_unknown_format">%1$d%% (%2$s downloaded)</string>
+    <string name="msg_download_failed_format">Download failed: %1$s</string>
 </resources>

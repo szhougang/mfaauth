@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="zh" /> <!-- 简体中文 -->
+    <locale android:name="en" /> <!-- 英文 -->
+    <locale android:name="zh-HK" /> <!-- 香港繁体中文 -->
+</locale-config>

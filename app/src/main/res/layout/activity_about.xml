@@ -79,12 +79,6 @@
                     <include
                             android:id="@+id/row_version_name"
                             layout="@layout/item_info_row" />
-
-                    <include layout="@layout/item_divider" />
-
-                    <include
-                            android:id="@+id/row_version_code"
-                            layout="@layout/item_info_row" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

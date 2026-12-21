@@ -17,10 +17,10 @@
 
     <!-- ==================== 掃描 ==================== -->
     <string name="scan_qr_code">掃描二維碼</string>
-    <string name="scan_hint">將MFA二維碼放入框內</string>
+    <string name="scan_mfa_hint">將MFA二維碼放入框內</string>
     <string name="scan_cancelled">掃描已取消</string>
     <string name="camera_permission_denied">需要相機權限才能掃描二維碼</string>
-    <string name="invalid_qr_code">無效的MFA二維碼</string>
+    <string name="invalid_mfa_qr_code">無效的MFA二維碼</string>
 
     <!-- ==================== 刪除 ==================== -->
     <string name="dialog_confirm_delete_token">確定刪除該令牌嗎？</string>
@@ -54,7 +54,6 @@
     <string name="label_app_name">應用名稱</string>
     <string name="label_package">套件名稱</string>
     <string name="label_version_name">版本名稱</string>
-    <string name="label_version_code">版本代碼</string>
     <string name="label_min_sdk">最低系統</string>
     <string name="label_target_sdk">目標系統</string>
     <string name="label_system_sdk">系統版本</string>
@@ -65,4 +64,22 @@
     <string name="label_build_with">建置工具</string>
     <string name="label_build_type">建置類型</string>
     <string name="label_build_time">建置時間</string>
+    <string name="dialog_downloading">正在下載</string>
+
+    <!-- 下載失敗的具體原因 -->
+    <string name="msg_err_no_network">網絡未連接，請檢查網絡後重試</string>
+    <string name="msg_err_timeout">連接超時，請檢查網絡後重試</string>
+    <string name="msg_err_host">無法連接伺服器，請稍後重試</string>
+    <string name="msg_err_response">資料解析失敗，請稍後重試</string>
+    <string name="msg_err_unauthorized">登入已過期，請重新登入</string>
+    <string name="msg_err_server_format">伺服器繁忙（%1$d），請稍後重試</string>
+    <string name="msg_err_storage">儲存失敗，請檢查儲存空間</string>
+    <string name="msg_err_unknown">網絡異常，請稍後重試</string>
+    <string name="msg_play_failed_format">播放失敗：%1$s</string>
+    <string name="msg_download_cancelled">已取消</string>
+
+    <!-- 下載 / 更新 -->
+    <string name="progress_format">%1$d%%（%2$s/%3$s）</string>
+    <string name="progress_unknown_format">%1$d%%（已下載 %2$s）</string>
+    <string name="msg_download_failed_format">下載失敗：%1$s</string>
 </resources>

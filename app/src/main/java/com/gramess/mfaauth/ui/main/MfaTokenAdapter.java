@@ -168,13 +168,13 @@ public class MfaTokenAdapter extends ListAdapter<MfaToken, MfaTokenAdapter.VH>
     private void applyTopMargin(@NonNull VH vh, int position)
     {
         // 第一条数据紧贴 Tab 栏下方（RecyclerView 已有 padding），不再额外留白
-        if(position == 0)
+        /*if(position == 0)
         {
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) vh.binding.getRoot().getLayoutParams();
 
             lp.topMargin = 0;
             vh.binding.getRoot().setLayoutParams(lp);
-        }
+        }*/
     }
 
     static class VH extends RecyclerView.ViewHolder

@@ -1,20 +1,31 @@
 package com.gramess.mfaauth.util;
 
+import android.app.Activity;
+import android.app.AlarmManager;
 import android.app.Application;
+import android.app.PendingIntent;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.LayoutInflater;
 
 import androidx.annotation.ColorRes;
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 
 import com.gramess.mfaauth.R;
+import com.gramess.mfaauth.ui.splash.SplashActivity;
 import com.gramess.mfaauth.widget.Toast;
+
+import java.io.File;
 
 /**
  * 【全局 Context 工具类】—— 在"没有 Context 的地方"也能拿到 Context。
@@ -92,6 +103,14 @@ public final class AppContext
         appContext = application.getApplicationContext();
     }
 
+    /**
+     * 是否已初始化。极少数情况下（如在其它进程/工具类里）可以用来先判断再取。
+     */
+    public static boolean isInitialized()
+    {
+        return appContext != null;
+    }
+
     // ==================== 取 Context ====================
 
     /**
@@ -115,6 +134,16 @@ public final class AppContext
     }
 
     /**
+     * 获取全局 Context，未初始化时返回 null（不抛异常）。
+     * 适合用在"崩溃处理"这类不能抛异常的流程里。
+     */
+    @Nullable
+    public static Context getContextOrNull()
+    {
+        return appContext;
+    }
+
+    /**
      * 获取 Application 对象。
      * Application 常用于：注册生命周期回调、判断 App 是否在前台等。
      */
@@ -134,12 +163,11 @@ public final class AppContext
     // 下面这些只是"少写一个 getContext()."的糖，按需使用
 
     /**
-     * 取 colors.xml 里的颜色值（返回 ARGB int，如 0xFF1565C0）
+     * 获取路径
      */
-    public static int getColor(@ColorRes int resId)
+    public static File getFilesDir(String path)
     {
-        // Context.getColor 需要 API 23+，本项目 minSdk 36，可以直接用
-        return getContext().getColor(resId);
+        return getContext().getExternalFilesDir(path);
     }
 
     /**
@@ -172,17 +200,41 @@ public final class AppContext
     }
 
     /**
-     * 用 Application Context 启动一个 Activity。
-     * <p>
-     * 【为什么必须加 FLAG_ACTIVITY_NEW_TASK？】
-     * 系统要求"从 Activity 以外的 Context 启动新页面"时，必须新建一个任务栈，
-     * 否则会抛 AndroidRuntimeException: Calling startActivity() from outside of an Activity context
-     * requires the FLAG_ACTIVITY_NEW_TASK flag.
+     * 取 colors.xml 里的颜色值（返回 ARGB int，如 0xFF1565C0）
      */
-    public static void startActivity(@NonNull Intent intent)
+    public static int getColor(@ColorRes int resId)
     {
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        getContext().startActivity(intent);
+        // Context.getColor 需要 API 23+，本项目 minSdk 36，可以直接用
+        return getContext().getColor(resId);
+    }
+
+    /**
+     * 取 drawable 资源
+     */
+    @NonNull
+    public static Drawable getDrawable(@DrawableRes int resId)
+    {
+        return getContext().getDrawable(resId);
+    }
+
+    /**
+     * 通过系统服务名获取系统服务，如：
+     * AppContextProvider.getSystemService(Context.CONNECTIVITY_SERVICE)   // 网络
+     * AppContextProvider.getSystemService(Context.LOCATION_SERVICE)       // 定位
+     */
+    @Nullable
+    public static Object getSystemService(@NonNull String name)
+    {
+        return getContext().getSystemService(name);
+    }
+
+    /**
+     * 获取布局填充器（非界面类里想 inflate 布局时用）
+     */
+    @NonNull
+    public static LayoutInflater getLayoutInflater()
+    {
+        return LayoutInflater.from(getContext());
     }
 
     /**
@@ -222,6 +274,20 @@ public final class AppContext
         {                                       // 拿不到
             Toast.show(R.string.msg_copy_failed);  // 提示失败
         }
+    }
+
+    /**
+     * 用 Application Context 启动一个 Activity。
+     * <p>
+     * 【为什么必须加 FLAG_ACTIVITY_NEW_TASK？】
+     * 系统要求"从 Activity 以外的 Context 启动新页面"时，必须新建一个任务栈，
+     * 否则会抛 AndroidRuntimeException: Calling startActivity() from outside of an Activity context
+     * requires the FLAG_ACTIVITY_NEW_TASK flag.
+     */
+    public static void startActivity(@NonNull Intent intent)
+    {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        getContext().startActivity(intent);
     }
 
     // ==================== 主线程投递 ====================
@@ -308,5 +374,54 @@ public final class AppContext
         {
             mainHandler.post(runnable);
         }
+    }
+
+    /**
+     * 重启APP
+     */
+    public static void restart()
+    {
+        // 用 Application Context，避免任务执行时 LoginActivity 已被销毁
+        Context appContext = getApplication().getApplicationContext();
+
+        // 1. 清掉旧任务栈，从启动页冷启动；PendingIntent 由系统在进程外发起，必须带 NEW_TASK
+        Intent intent = new Intent(appContext, SplashActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+        // 2. 交给系统服务持有 PendingIntent，100ms 后由系统拉起新进程
+        PendingIntent pendingIntent = PendingIntent.getActivity(appContext, 0, intent, PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        AlarmManager am = (AlarmManager) appContext.getSystemService(Context.ALARM_SERVICE);
+        if(am == null)
+        {
+            // 拿不到系统服务时绝不能杀进程，否则只退出不重启；降级为直接重启任务栈
+            appContext.startActivity(intent);
+            return;
+        }
+
+        am.set(AlarmManager.RTC, System.currentTimeMillis() + 100, pendingIntent);
+
+        // 3. 结束当前进程，让所有单例与 SDK 按新环境重新初始化
+        android.os.Process.killProcess(android.os.Process.myPid());
+        System.exit(0);
+    }
+
+    /**
+     * 退出 App：结束当前任务栈并移出「最近任务」列表。
+     * 不主动杀进程，交给系统回收，让各页面 onDestroy 正常执行。
+     */
+    public static void exit()
+    {
+        Activity activity = AppActivity.getCurrentActivity();
+        if(activity == null)
+        {
+            return;
+        }
+
+        activity.finishAndRemoveTask();   // API 21+（minSdk 36 可用）；想保留最近任务记录就改成 finishAffinity()
+
+        // 仅当需要立刻清空内存状态时才放开下面两行：
+        // 会跳过 onDestroy，统计/推送 SDK 可能来不及收尾，也可能把进程重新拉起。
+        // android.os.Process.killProcess(android.os.Process.myPid());
+        // System.exit(0);
     }
 }
