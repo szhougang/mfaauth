@@ -32,7 +32,7 @@ public final class QrCode
             // 编码 大写的UTF-8扫描出来的结果会带有\000026字符
             hints.put(EncodeHintType.CHARACTER_SET, "utf-8");
             // 容错率
-            hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.Q);
+            hints.put(EncodeHintType.ERROR_CORRECTION, ErrorCorrectionLevel.M);
             // 二维码边框宽度，这里文档说设置0-4
             hints.put(EncodeHintType.MARGIN, 1);
 
