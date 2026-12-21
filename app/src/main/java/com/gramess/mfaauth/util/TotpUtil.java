@@ -12,6 +12,20 @@ public class TotpUtil
     private final static int TIME_STEP = 30; // seconds
 
     /**
+     * 生成Google Authenticator二维码URL
+     *
+     * @param secret  用于生成一次性密码（OTP）的密钥
+     * @param account 用户账户名，将显示在Google Authenticator应用中
+     * @param issuer  提供OTP服务的组织或应用名称
+     * @return        格式化并编码后的Google Authenticator二维码URL字符串
+     */
+    public static String bindQrCode(String secret, String account, String issuer)
+    {
+        // otpauth://totp/{issuer}:{account}?secret={secret}&issuer={issuer}
+        return String.format("otpauth://totp/%s?secret=%s&issuer=%s", UrlUtil.encode(issuer + ":" + account), UrlUtil.encode(secret), UrlUtil.encode(issuer)).replace("+", "%20");
+    }
+
+    /**
      * 根据密钥生成六位数的验证码
      *
      * @param secret 用于生成验证码的Base32编码密钥

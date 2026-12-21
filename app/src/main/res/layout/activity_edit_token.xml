@@ -147,4 +147,11 @@
             android:textSize="@dimen/button_text_size"
             app:cornerRadius="@dimen/button_radius" />
 
+    <ImageView
+            android:id="@+id/iv_qrcode"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="32dp"
+            android:background="#E0E0E0" />
 </LinearLayout>

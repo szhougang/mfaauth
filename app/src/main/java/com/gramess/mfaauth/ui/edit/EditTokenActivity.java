@@ -1,5 +1,6 @@
 package com.gramess.mfaauth.ui.edit;
 
+import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.text.Editable;
 import android.view.View;
@@ -15,7 +16,9 @@ import com.gramess.mfaauth.entity.MfaToken;
 import com.gramess.mfaauth.service.MfaTokenService;
 import com.gramess.mfaauth.ui.base.BaseActivity;
 import com.gramess.mfaauth.util.AppContext;
+import com.gramess.mfaauth.util.TotpUtil;
 import com.gramess.mfaauth.widget.Toast;
+import com.gramess.mfaauth.zxing.QrCode;
 
 /**
  * 【编辑令牌页】长按列表项进入，可修改名称与颁发者。
@@ -70,10 +73,16 @@ public class EditTokenActivity extends BaseActivity
             if(token == null)
             {
                 token = t;
-                binding.etName.setText(t.getName());
-                binding.etAccount.setText(t.getAccount() == null ? "" : t.getAccount());
-                binding.etIssuer.setText(t.getIssuer() == null ? "" : t.getIssuer());
-                binding.etSort.setText(String.valueOf(t.getSort()));
+                binding.etName.setText(token.getName());
+                binding.etAccount.setText(token.getAccount() == null ? "" : token.getAccount());
+                binding.etIssuer.setText(token.getIssuer() == null ? "" : token.getIssuer());
+                binding.etSort.setText(String.valueOf(token.getSort()));
+            }
+
+            Bitmap code = QrCode.encode(TotpUtil.bindQrCode(token.getSecret(), token.getAccount(), token.getIssuer()));
+            if(code != null)
+            {
+                binding.ivQrcode.setImageBitmap(code);
             }
         }));
 
